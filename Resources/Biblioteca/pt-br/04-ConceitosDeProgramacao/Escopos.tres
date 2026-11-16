@@ -30,11 +30,10 @@ script = ExtResource("1_si74l")
 tipo = 3
 texto = "int numeroGlobal = 100
 
-vazio exemploDeFuncao()
-{
+vazio exemploDeFuncao():
     int numeroLocal = 50
     numeroGlobal = numeroGlobal+ numeroLocal
-}
+fim funcao
 
 escreva(numeroLocal)
 

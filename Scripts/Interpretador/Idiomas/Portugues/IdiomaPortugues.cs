@@ -118,18 +118,16 @@ namespace Grimorio.Interpretador.Idiomas
 		public float ObterVidaInimigo(string inimigoId) => _ponte.ObterVidaInimigo(inimigoId);
 	}
 
-	/// <summary>Mensagens de erro de sintaxe em português (sintaxe com chaves { }).</summary>
+	/// <summary>Mensagens de erro de sintaxe em português (blocos com ":" e "fim se/enquanto/funcao").</summary>
 	internal sealed class TradutorErrosPortugues : TradutorErrosSintaxe
 	{
 		protected override ErroCodigo? DicaEspecifica(DetalheErroSintaxe d)
 		{
-			// Código escrito na sintaxe antiga ("fim se", "fim enquanto", "fim funcao").
-			// O ANTLR lê "fim" como identificador e costuma acusar a palavra seguinte ("se"/"enquanto").
-			if (d.Simbolo == "fim" || d.SimboloAnterior == "fim")
-				return new ErroCodigo(d.Simbolo == "fim" ? d.Linha : d.LinhaAnterior,
-					"A palavra 'fim' não é mais usada. Feche o bloco com '}' (ex.: se(x) { ... }).");
-			if (d.Simbolo == "funcao")
-				return new ErroCodigo(d.Linha, "A palavra 'funcao' não é usada para declarar funções. Escreva o tipo de retorno e o nome, ex.: vazio andar() { ... }");
+			// "funcao" só existe em "fim funcao": quem escreve "funcao nome()" está declarando função no estilo errado.
+			if (d.Simbolo == "funcao" && d.SimboloAnterior != "fim")
+				return new ErroCodigo(d.Linha, "A palavra 'funcao' só é usada em 'fim funcao'. Para declarar uma função escreva o tipo de retorno e o nome, ex.: vazio andar():");
+			if (d.Simbolo == "senao")
+				return new ErroCodigo(d.Linha, "O 'senao' precisa vir logo depois do bloco de um 'se' (ou 'senao se'), antes do 'fim se'.");
 			return null;
 		}
 
@@ -138,14 +136,14 @@ namespace Grimorio.Interpretador.Idiomas
 			TipoErroSintaxe.CaractereInvalido => string.IsNullOrEmpty(s)
 				? "Existe um caractere que a linguagem não reconhece nesta linha."
 				: $"O caractere '{s}' não é reconhecido pela linguagem. Evite acentos e símbolos especiais em nomes.",
-			TipoErroSintaxe.FaltaFecharBloco => "Faltou fechar um bloco com '}'. Todo '{' precisa de um '}' correspondente.",
-			TipoErroSintaxe.FaltaAbrirBloco => "Faltou abrir o bloco com '{' no final desta estrutura.",
-			TipoErroSintaxe.DoisPontosEmVezDeChave => "Os blocos agora usam chaves: troque ':' por '{' e feche o bloco com '}'.",
+			TipoErroSintaxe.UsouChaves => "Os blocos não usam chaves. Abra o bloco com ':' no final da linha e feche com 'fim se', 'fim enquanto' ou 'fim funcao'.",
+			TipoErroSintaxe.FaltaDoisPontos => "Faltou colocar os dois pontos ':' no final desta estrutura.",
+			TipoErroSintaxe.FaltaFim => "Faltou fechar o bloco! Lembre-se de colocar 'fim se', 'fim enquanto' ou 'fim funcao'.",
+			TipoErroSintaxe.FimSobrando => "Este 'fim' está sobrando: não existe nenhum bloco aberto para ele fechar.",
+			TipoErroSintaxe.FimErrado => $"Depois do 'fim' falta a palavra '{s}'. Você quis dizer 'fim {s}' para fechar este bloco?",
 			TipoErroSintaxe.FaltaFecharParenteses => "Faltou fechar o parêntese ')'.",
 			TipoErroSintaxe.FaltaAbrirParenteses => "Faltou abrir o parêntese '('.",
 			TipoErroSintaxe.FaltaFecharColchete => "Faltou fechar o colchete ']' da lista.",
-			TipoErroSintaxe.ChaveSobrando => "Esta '}' está sobrando: não existe nenhum bloco aberto para ela fechar.",
-			TipoErroSintaxe.BlocoVazio => "Este bloco está vazio. Coloque pelo menos um comando entre '{' e '}' (comentários não contam).",
 			TipoErroSintaxe.CodigoVazio => "Não há nenhum comando para executar (comentários são ignorados).",
 			TipoErroSintaxe.CodigoTerminouCedo => "O código terminou antes da hora. Algum comando ficou incompleto?",
 			TipoErroSintaxe.TermoInesperado => string.IsNullOrEmpty(s)

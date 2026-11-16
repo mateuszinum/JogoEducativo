@@ -8,62 +8,49 @@ Vetor de Direcao dir = [Esquerda, Cima, Direita, Baixo]
 bool f = !Verdadeiro
 int i = 0
 
-Direcao GetDirecao(int j)
-{
+Direcao GetDirecao(int j):
 	retorna dir[j]
-}
+fim funcao
 
-vazio Movimento()
-{
+vazio Movimento():
 	mover(GetDirecao(i))
 	retorna
-}
+fim funcao
 
-vazio AtacarInimigoMaisProximo()
-{
+vazio AtacarInimigoMaisProximo():
 	Inimigo alvo = inimigoMaisProximo()
 	Ataque atk = EsferaAzul
-	se(alvo.nome == SlimeDeFogo)
-	{
+	se(alvo.nome == SlimeDeFogo):
 		atk = Gelo
-	}
-	senao se(alvo.nome == SlimeDeGelo)
-	{
+	senao se(alvo.nome == SlimeDeGelo):
 		atk = Fogo
-	}
-	se(alvo.nome == Nulo)
-	{
+	fim se
+	se(alvo.nome == Nulo):
 		retorna
-	}
-	senao
-	{
+	senao:
 		escreva("Ataquei um " + alvo.nome + " usando " + atk)
 		atacar(alvo, atk)
-	}
-}
+	fim se
+fim funcao
 
-vazio Incremento(int maior)
-{
+vazio Incremento(int maior):
 	i = i + 1
-	se(i > maior)
-	{
+	se(i > maior):
 		i = 0
-	}
+	fim se
 	retorna
-}
+fim funcao
 	
-enquanto(Verdadeiro)
-{
-	se(vidaAtual() == 1)
-	{
+enquanto(Verdadeiro):
+	se(vidaAtual() == 1):
 		escapar()
 		arena(Campos)
-	}
+	fim se
 	Movimento()
 	AtacarInimigoMaisProximo()
 	
 	Incremento(3)
-}""",
+fim enquanto""",
 
 # --- SLOT 1 (Código B) ---
 """arena(Floresta)
@@ -72,159 +59,124 @@ Vetor de Ataque atk = [EsferaAzul, EsferaVermelha, Raio, Gelo, ExplosaoGelo, Fog
 bool f = !Verdadeiro
 int i = 0
 
-Direcao GetDirecao(int j)
-{
+Direcao GetDirecao(int j):
 	retorna dir[j]
-}
+fim funcao
 
-vazio Movimento()
-{
+vazio Movimento():
 	mover(GetDirecao(i))
 	retorna
-}
+fim funcao
 
-vazio AtacarInimigoMaisProximo()
-{
+vazio AtacarInimigoMaisProximo():
 	Inimigo alvo = inimigoMaisProximo()
 	Ataque ataque = atk[i]
-	se(alvo.nome == Nulo)
-	{
+	se(alvo.nome == Nulo):
 		retorna
-	}
-	senao se(alvo.nome == Vampiro)
-	{
+	senao se(alvo.nome == Vampiro):
 		escreva("Ataquei um " + alvo.nome)
 		atacar(alvo, Alho)
 		retorna
-	}
+	fim se
 	escreva("Ataquei um " + alvo.nome)
 	atacar(alvo, ataque)
 	retorna
-}
+fim funcao
 
-vazio Incremento(int maior)
-{
+vazio Incremento(int maior):
 	i = i + 1
-	se(i > maior)
-	{
+	se(i > maior):
 		i = 0
-	}
+	fim se
 	retorna
-}
+fim funcao
 	
-enquanto(Verdadeiro)
-{
-	se(vidaAtual() == 1)
-	{
+enquanto(Verdadeiro):
+	se(vidaAtual() == 1):
 		escapar()
 		arena(Floresta)
-	}
+	fim se
 	Movimento()
 	AtacarInimigoMaisProximo()
 	
 	Incremento(7)
-}""",
+fim enquanto""",
 
 # --- SLOT 2 (Código C) ---
 """arena(Labirinto)
 
-Direcao PegarDireita(Direcao direcaoAtual)
-{
-	se(direcaoAtual == Cima)
-	{
+Direcao PegarDireita(Direcao direcaoAtual):
+	se(direcaoAtual == Cima):
 		retorna Direita
-	}
-	se(direcaoAtual == Direita)
-	{
+	fim se
+	se(direcaoAtual == Direita):
 		retorna Baixo
-	}
-	se(direcaoAtual == Baixo)
-	{
+	fim se
+	se(direcaoAtual == Baixo):
 		retorna Esquerda
-	}
-	se(direcaoAtual == Esquerda)
-	{
+	fim se
+	se(direcaoAtual == Esquerda):
 		retorna Cima
-	}
-}
+	fim se
+fim funcao
 
-Direcao PegarEsquerda(Direcao direcaoAtual)
-{
-	se(direcaoAtual == Cima)
-	{
+Direcao PegarEsquerda(Direcao direcaoAtual):
+	se(direcaoAtual == Cima):
 		retorna Esquerda
-	}
-	se(direcaoAtual == Esquerda)
-	{
+	fim se
+	se(direcaoAtual == Esquerda):
 		retorna Baixo
-	}
-	se(direcaoAtual == Baixo)
-	{
+	fim se
+	se(direcaoAtual == Baixo):
 		retorna Direita
-	}
-	se(direcaoAtual == Direita)
-	{
+	fim se
+	se(direcaoAtual == Direita):
 		retorna Cima
-	}
-}
+	fim se
+fim funcao
 
-Direcao PegarTras(Direcao direcaoAtual)
-{
-	se(direcaoAtual == Cima)
-	{
+Direcao PegarTras(Direcao direcaoAtual):
+	se(direcaoAtual == Cima):
 		retorna Baixo
-	}
-	se(direcaoAtual == Baixo)
-	{
+	fim se
+	se(direcaoAtual == Baixo):
 		retorna Cima
-	}
-	se(direcaoAtual == Direita)
-	{
+	fim se
+	se(direcaoAtual == Direita):
 		retorna Esquerda
-	}
-	se(direcaoAtual == Esquerda)
-	{
+	fim se
+	se(direcaoAtual == Esquerda):
 		retorna Direita
-	}
-}
+	fim se
+fim funcao
 
 Direcao dirAtual = Baixo
 Direcao dirDireita = Baixo
 Direcao dirEsquerda = Baixo
 Direcao dirTras = Baixo
 
-enquanto(Verdadeiro)
-{
+enquanto(Verdadeiro):
 	dirDireita = PegarDireita(dirAtual)
 	dirEsquerda = PegarEsquerda(dirAtual)
 	dirTras = PegarTras(dirAtual)
 
-	se(podeMover(dirDireita))
-	{
+	se(podeMover(dirDireita)):
 		dirAtual = dirDireita
 		mover(dirAtual)
-	}
-	senao
-	{
-		se(podeMover(dirAtual))
-		{
+	senao:
+		se(podeMover(dirAtual)):
 			mover(dirAtual)
-		}
-		senao
-		{
-			se(podeMover(dirEsquerda))
-			{
+		senao:
+			se(podeMover(dirEsquerda)):
 				dirAtual = dirEsquerda
 				mover(dirAtual)
-			}
-			senao
-			{
+			senao:
 				dirAtual = dirTras
 				mover(dirAtual)
-			}
-		}
-	}
-}""",
+			fim se
+		fim se
+	fim se
+fim enquanto""",
 
 # --- SLOT 3 (Código D) ---
 """# ==================================================
@@ -235,36 +187,29 @@ int falhas = 0
 int testesSecao = 0
 int falhasSecao = 0
 
-vazio checar(string nome, bool condicao)
-{
+vazio checar(string nome, bool condicao):
 	testes = testes + 1
 	testesSecao = testesSecao + 1
-	se(!condicao)
-	{
+	se(!condicao):
 		falhas = falhas + 1
 		falhasSecao = falhasSecao + 1
 		escreva("FALHOU: " + nome)
-	}
-}
+	fim se
+fim funcao
 
-vazio fimSecao(string titulo)
-{
-	se(falhasSecao == 0)
-	{
+vazio fimSecao(string titulo):
+	se(falhasSecao == 0):
 		escreva("[OK] " + titulo + ": " + testesSecao + " testes")
-	}
-	senao
-	{
+	senao:
 		escreva("[ERRO] " + titulo + ": " + falhasSecao + " de " + testesSecao + " falharam")
-	}
+	fim se
 	testesSecao = 0
 	falhasSecao = 0
-}
+fim funcao
 
-bool perto(float valorA, float valorB)
-{
+bool perto(float valorA, float valorB):
 	retorna valorA - valorB < 0.001 e valorB - valorA < 0.001
-}
+fim funcao
 
 # ---------- VARIAVEIS E TIPOS ----------
 int varInt = 10
@@ -413,211 +358,167 @@ checar("vida de Nulo", semAlvo.vida == Nulo)
 fimSecao("Nulo")
 
 # ---------- SE / SENAO ----------
-string classificar(int numero)
-{
-	se(numero < 0)
-	{
+string classificar(int numero):
+	se(numero < 0):
 		retorna "negativo"
-	}
-	senao se(numero == 0)
-	{
+	senao se(numero == 0):
 		retorna "zero"
-	}
-	senao se(numero < 10)
-	{
+	senao se(numero < 10):
 		retorna "pequeno"
-	}
-	senao
-	{
+	senao:
 		retorna "grande"
-	}
-}
+	fim se
+fim funcao
 checar("se", classificar(-1) == "negativo")
 checar("senao se 1", classificar(0) == "zero")
 checar("senao se 2", classificar(5) == "pequeno")
 checar("senao", classificar(50) == "grande")
 
 int passouSe = 0
-se(Verdadeiro)
-{
+se(Verdadeiro):
 	passouSe = passouSe + 1
-}
-se(Falso)
-{
+fim se
+se(Falso):
 	passouSe = passouSe + 10
-}
-se(1 < 2)
-{
-	se(2 < 3)
-	{
-		se(!Falso)
-		{
+fim se
+se(1 < 2):
+	se(2 < 3):
+		se(!Falso):
 			passouSe = passouSe + 100
-		}
-	}
-	senao
-	{
+		fim se
+	senao:
 		passouSe = passouSe + 1000
-	}
-}
+	fim se
+fim se
 checar("se simples e aninhado", passouSe == 101)
 fimSecao("Se e senao")
 
 # ---------- ENQUANTO ----------
 int contagem = 0
 int somaLaco = 0
-enquanto(contagem < 5)
-{
+enquanto(contagem < 5):
 	contagem = contagem + 1
 	somaLaco = somaLaco + contagem
 	int dobroLaco = contagem * 2
-}
+fim enquanto
 checar("enquanto conta", contagem == 5)
 checar("enquanto soma", somaLaco == 15)
 checar("redeclarar dentro do laco", dobroLaco == 10)
 
-enquanto(Falso)
-{
+enquanto(Falso):
 	checar("enquanto(Falso) nao roda", Falso)
-}
+fim enquanto
 
 int externoLaco = 0
 int totalAninhado = 0
-enquanto(externoLaco < 3)
-{
+enquanto(externoLaco < 3):
 	int internoLaco = 0
-	enquanto(internoLaco < 4)
-	{
+	enquanto(internoLaco < 4):
 		totalAninhado = totalAninhado + 1
 		internoLaco = internoLaco + 1
-	}
+	fim enquanto
 	externoLaco = externoLaco + 1
-}
+fim enquanto
 checar("enquanto aninhado", totalAninhado == 12)
 
 int regressiva = 3
-enquanto(regressiva > 0)
-{
+enquanto(regressiva > 0):
 	regressiva = regressiva - 1
-}
+fim enquanto
 checar("contagem regressiva", regressiva == 0)
 fimSecao("Enquanto")
 
 # ---------- FUNCOES ----------
-int devolveInt()
-{
+int devolveInt():
 	retorna 7
-}
+fim funcao
 
-float devolveFloat()
-{
+float devolveFloat():
 	retorna 1.5
-}
+fim funcao
 
-float devolveFloatDeInt()
-{
+float devolveFloatDeInt():
 	retorna 2
-}
+fim funcao
 
-bool devolveBool()
-{
+bool devolveBool():
 	retorna Verdadeiro
-}
+fim funcao
 
-string devolveString()
-{
+string devolveString():
 	retorna "ola"
-}
+fim funcao
 
-Direcao devolveDirecao()
-{
+Direcao devolveDirecao():
 	retorna Esquerda
-}
+fim funcao
 
-Ataque devolveAtaque()
-{
+Ataque devolveAtaque():
 	retorna Raio
-}
+fim funcao
 
-int somar(int parcelaA, int parcelaB)
-{
+int somar(int parcelaA, int parcelaB):
 	retorna parcelaA + parcelaB
-}
+fim funcao
 
-int somarTres(int p1, int p2, int p3)
-{
+int somarTres(int p1, int p2, int p3):
 	retorna somar(somar(p1, p2), p3)
-}
+fim funcao
 
-int fatorial(int numero)
-{
-	se(numero <= 1)
-	{
+int fatorial(int numero):
+	se(numero <= 1):
 		retorna 1
-	}
+	fim se
 	retorna numero * fatorial(numero - 1)
-}
+fim funcao
 
-int fibonacci(int numero)
-{
-	se(numero < 2)
-	{
+int fibonacci(int numero):
+	se(numero < 2):
 		retorna numero
-	}
+	fim se
 	retorna fibonacci(numero - 1) + fibonacci(numero - 2)
-}
+fim funcao
 
-bool ehImpar(int numero)
-{
-	se(numero == 0)
-	{
+bool ehImpar(int numero):
+	se(numero == 0):
 		retorna Falso
-	}
+	fim se
 	retorna ehPar(numero - 1)
-}
+fim funcao
 
-bool ehPar(int numero)
-{
-	se(numero == 0)
-	{
+bool ehPar(int numero):
+	se(numero == 0):
 		retorna Verdadeiro
-	}
+	fim se
 	retorna ehImpar(numero - 1)
-}
+fim funcao
 
-int profundidade(int numero)
-{
-	se(numero == 0)
-	{
+int profundidade(int numero):
+	se(numero == 0):
 		retorna 0
-	}
+	fim se
 	retorna 1 + profundidade(numero - 1)
-}
+fim funcao
 
-int primeiroMultiplo(int base)
-{
+int primeiroMultiplo(int base):
 	int candidato = 1
-	enquanto(Verdadeiro)
-	{
-		se(candidato % base == 0)
-		{
+	enquanto(Verdadeiro):
+		se(candidato % base == 0):
 			retorna candidato
-		}
+		fim se
 		candidato = candidato + 1
-	}
-}
+	fim enquanto
+fim funcao
 
 int contadorVazio = 0
 
-vazio incrementaAntesDeSair(bool sair)
-{
+vazio incrementaAntesDeSair(bool sair):
 	contadorVazio = contadorVazio + 1
-	se(sair)
-	{
+	se(sair):
 		retorna
-	}
+	fim se
 	contadorVazio = contadorVazio + 10
-}
+fim funcao
 
 checar("retorna int", devolveInt() == 7)
 checar("retorna float", devolveFloat() == 1.5)
@@ -646,27 +547,23 @@ int globalLida = 100
 int globalAlterada = 1
 int globalSombra = 5
 
-int leGlobal()
-{
+int leGlobal():
 	retorna globalLida
-}
+fim funcao
 
-vazio alteraGlobal()
-{
+vazio alteraGlobal():
 	globalAlterada = 2
-}
+fim funcao
 
-int sombreia()
-{
+int sombreia():
 	int globalSombra = 50
 	globalSombra = globalSombra + 1
 	retorna globalSombra
-}
+fim funcao
 
-int sombreiaParametro(int globalLida)
-{
+int sombreiaParametro(int globalLida):
 	retorna globalLida + 1
-}
+fim funcao
 
 checar("funcao le global", leGlobal() == 100)
 alteraGlobal()
@@ -675,10 +572,9 @@ checar("local esconde global", sombreia() == 51)
 checar("global continua igual", globalSombra == 5)
 checar("parametro esconde global", sombreiaParametro(1) == 2)
 checar("global apos parametro", globalLida == 100)
-se(Verdadeiro)
-{
+se(Verdadeiro):
 	int criadaNoSe = 7
-}
+fim se
 checar("variavel do se continua visivel", criadaNoSe == 7)
 fimSecao("Escopos")
 
@@ -700,7 +596,6 @@ Vetor de int calculados = [1 + 1, somar(2, 2), numeros[0] * 2]
 checar("ler primeiro", numeros[0] == 10)
 checar("ler ultimo", numeros[2] == 30)
 checar("indice por conta", numeros[1 + 1] == 30)
-checar("fora do limite vale Nulo", numeros[99] == Nulo)
 checar("float converte int", flutuantes[0] == 1.0)
 checar("vetor de bool", logicos[0] e !logicos[1])
 checar("vetor de string", palavras[1] == "b")
@@ -735,49 +630,41 @@ checar("substituir vetor inteiro", tamanho(substituido) == 2 e substituido[1] ==
 substituido = []
 checar("substituir por vazio", tamanho(substituido) == 0)
 
-int somaVetor(Vetor de int lista)
-{
+int somaVetor(Vetor de int lista):
 	int soma = 0
 	int posicao = 0
-	enquanto(posicao < tamanho(lista))
-	{
+	enquanto(posicao < tamanho(lista)):
 		soma = soma + lista[posicao]
 		posicao = posicao + 1
-	}
+	fim enquanto
 	retorna soma
-}
+fim funcao
 
-vazio alteraPrimeiro(Vetor de int lista)
-{
+vazio alteraPrimeiro(Vetor de int lista):
 	lista[0] = 99
-}
+fim funcao
 
-vazio ordenar(Vetor de int lista)
-{
+vazio ordenar(Vetor de int lista):
 	int passada = 0
-	enquanto(passada < tamanho(lista))
-	{
+	enquanto(passada < tamanho(lista)):
 		int atual = 0
-		enquanto(atual < tamanho(lista) - 1 - passada)
-		{
-			se(lista[atual] > lista[atual + 1])
-			{
+		enquanto(atual < tamanho(lista) - 1 - passada):
+			se(lista[atual] > lista[atual + 1]):
 				int guardado = lista[atual]
 				lista[atual] = lista[atual + 1]
 				lista[atual + 1] = guardado
-			}
+			fim se
 			atual = atual + 1
-		}
+		fim enquanto
 		passada = passada + 1
-	}
-}
+	fim enquanto
+fim funcao
 
-int vetorLocal()
-{
+int vetorLocal():
 	Vetor de int interno = [4, 5, 6]
 	interno[0] = 1
 	retorna interno[0] + interno[2]
-}
+fim funcao
 
 Vetor de int paraSomar = [1, 2, 3, 4]
 checar("vetor como parametro", somaVetor(paraSomar) == 10)
@@ -791,11 +678,10 @@ checar("ordenacao", desordenado[0] == 1 e desordenado[2] == 3 e desordenado[4] =
 
 Vetor de int preenchido = []
 int indicePreenche = 0
-enquanto(indicePreenche < 10)
-{
+enquanto(indicePreenche < 10):
 	preenchido[indicePreenche] = indicePreenche * indicePreenche
 	indicePreenche = indicePreenche + 1
-}
+fim enquanto
 checar("preencher com laco", tamanho(preenchido) == 10 e preenchido[9] == 81)
 fimSecao("Vetores")
 
@@ -809,15 +695,13 @@ checar("trunca negativo", trunca(-2.9) == -2)
 checar("trunca int", trunca(3) == 3)
 int rodadasSorte = 0
 bool sorteValida = Verdadeiro
-enquanto(rodadasSorte < 20)
-{
+enquanto(rodadasSorte < 20):
 	float sorte = aleatorio()
-	se(sorte < 0 ou sorte > 1)
-	{
+	se(sorte < 0 ou sorte > 1):
 		sorteValida = Falso
-	}
+	fim se
 	rodadasSorte = rodadasSorte + 1
-}
+fim enquanto
 checar("aleatorio entre 0 e 1", sorteValida)
 fimSecao("Funcoes nativas")
 
@@ -836,30 +720,25 @@ escreva("Jogador em " + jogadorX + ", " + jogadorY + " | tesouro em " + baseTeso
 
 Vetor de Direcao direcoesJogo = [Cima, Direita, Baixo, Esquerda]
 int indiceDirecao = 0
-enquanto(indiceDirecao < tamanho(direcoesJogo))
-{
+enquanto(indiceDirecao < tamanho(direcoesJogo)):
 	Direcao direcaoTeste = direcoesJogo[indiceDirecao]
 	bool livre = podeMover(direcaoTeste)
 	checar("podeMover devolve bool", livre == Verdadeiro ou livre == Falso)
-	se(livre)
-	{
+	se(livre):
 		mover(direcaoTeste)
-	}
+	fim se
 	indiceDirecao = indiceDirecao + 1
-}
+fim enquanto
 
 bool achouInimigo = Falso
-enquanto(!achouInimigo e tempo() < 20)
-{
+enquanto(!achouInimigo e tempo() < 20):
 	Inimigo alvo = inimigoMaisProximo()
-	se(alvo != Nulo)
-	{
+	se(alvo != Nulo):
 		achouInimigo = Verdadeiro
-	}
-}
+	fim se
+fim enquanto
 
-se(achouInimigo)
-{
+se(achouInimigo):
 	checar("alvo.nome", alvo.nome != Nulo)
 	checar("alvo.vida", alvo.vida > 0)
 	checar("alvo.posicaoX", alvo.posicaoX != Nulo)
@@ -868,18 +747,15 @@ se(achouInimigo)
 	checar("escanearArea", tamanho(escanearArea()) > 0)
 	escreva("Inimigo encontrado: " + alvo)
 	atacar(alvo, EsferaAzul)
-}
-senao
-{
+senao:
 	escreva("Nenhum inimigo apareceu: testes de alvo pulados")
-}
+fim se
 atacar(Nulo, EsferaAzul)
 fimSecao("Jogo")
 
-vazio resumoFinal()
-{
+vazio resumoFinal():
 	escreva("RESULTADO: " + (testes - falhas) + " de " + testes + " testes passaram")
-}
+fim funcao
 
 resumoFinal()
 escapar()
@@ -888,7 +764,7 @@ resumoFinal()
 # ==================================================
 # CASOS QUE DEVEM PARAR O CODIGO COM ERRO
 # Descomente um bloco por vez e rode sozinho.
-
+#
 # [ERRO] variavel nao declarada
 # escreva(naoExiste)
 #
@@ -918,47 +794,41 @@ resumoFinal()
 #
 # [ERRO] condicao que nao e bool
 # int condicaoRuim = 1
-# se(condicaoRuim)
-# {
+# se(condicaoRuim):
 # 	mover(Cima)
-# }
+# fim se
 #
 # [ERRO] variavel local fora da funcao
-# vazio criaLocal()
-# {
+# vazio criaLocal():
 # 	int soDentro = 1
-# }
+# fim funcao
 # criaLocal()
 # escreva(soDentro)
 #
 # [ERRO] funcao chamada antes de ser declarada
 # depois()
-# vazio depois()
-# {
+# vazio depois():
 # 	mover(Cima)
-# }
+# fim funcao
 #
 # [ERRO] numero errado de argumentos
-# int umParametro(int valor)
-# {
+# int umParametro(int valor):
 # 	retorna valor
-# }
+# fim funcao
 # umParametro(1, 2)
 #
 # [ERRO] recursao infinita
-# int semFim(int valor)
-# {
+# int semFim(int valor):
 # 	retorna semFim(valor)
-# }
+# fim funcao
 # semFim(1)
 #
 # [ERRO] retorna fora de funcao
 # retorna
 #
-# [ERRO] bloco vazio
-# se(Verdadeiro)
-# {
-# }
+# [ERRO] leitura fora do limite do vetor
+# Vetor de int pequeno = [1]
+# escreva(pequeno[5])
 """,
 
 # --- SLOT 4 (Código ) ---

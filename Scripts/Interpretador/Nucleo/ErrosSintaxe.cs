@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using Antlr4.Runtime;
 
 namespace Grimorio.Interpretador
@@ -27,6 +28,11 @@ namespace Grimorio.Interpretador
 		FaltaAbrirParenteses,
 		FaltaFecharColchete,
 		ChaveSobrando,         // '}' sem bloco aberto
+		UsouChaves,            // estilo ":"/fim: o jogador escreveu { ou }
+		FaltaDoisPontos,       // faltou ':' no fim do cabeçalho
+		FaltaFim,              // faltou 'fim se' / 'fim enquanto' / 'fim funcao'
+		FimSobrando,           // 'fim' sem bloco aberto
+		FimErrado,             // 'fim' com a palavra errada (extra = a esperada)
 		BlocoVazio,            // '{ }' sem nenhum comando (comentário não conta)
 		CodigoVazio,           // só comentários / nada para executar
 		CodigoTerminouCedo,
@@ -40,13 +46,17 @@ namespace Grimorio.Interpretador
 	/// Classifica erros do ANTLR e gera mensagens amigáveis.
 	/// Cada idioma fornece os textos em <see cref="Texto"/> e pode
 	/// interceptar casos próprios em <see cref="DicaEspecifica"/>.
+	/// O estilo de bloco do idioma (":" + "fim se" ou "{ }") define como os erros são classificados.
 	/// </summary>
 	public abstract class TradutorErrosSintaxe
 	{
-		/// <summary>Texto da mensagem; {0} = símbolo problemático (pode ser vazio).</summary>
-		protected abstract string Texto(TipoErroSintaxe tipo, string simbolo);
+		/// <summary>true se a gramática do idioma usa { } para blocos; false para ":" + "fim se/enquanto/funcao".</summary>
+		protected virtual bool EstiloChaves => false;
 
-		/// <summary>Chance de o idioma tratar um caso específico (ex.: palavra antiga "fim"). Retorne null para seguir o fluxo padrão.</summary>
+		/// <summary>Texto da mensagem. `extra` é o símbolo problemático (pode ser vazio) ou, em FimErrado, a palavra esperada.</summary>
+		protected abstract string Texto(TipoErroSintaxe tipo, string extra);
+
+		/// <summary>Chance de o idioma tratar um caso específico. Retorne null para seguir o fluxo padrão.</summary>
 		protected virtual ErroCodigo? DicaEspecifica(DetalheErroSintaxe d) => null;
 
 		public ErroCodigo Traduzir(DetalheErroSintaxe d)
@@ -54,41 +64,94 @@ namespace Grimorio.Interpretador
 			var especifico = DicaEspecifica(d);
 			if (especifico.HasValue) return especifico.Value;
 
-			var (tipo, linha) = Classificar(d);
-			return new ErroCodigo(linha, Texto(tipo, d.Simbolo));
+			var (tipo, linha, extra) = EstiloChaves ? ClassificarChaves(d) : ClassificarFim(d);
+			return new ErroCodigo(linha, Texto(tipo, extra));
 		}
 
-		public static (TipoErroSintaxe tipo, int linha) Classificar(DetalheErroSintaxe d)
+		// ---------------------------------------------------------------
+		// Estilo ":" + "fim se" / "fim enquanto" / "fim funcao"
+		// ---------------------------------------------------------------
+		private static (TipoErroSintaxe tipo, int linha, string extra) ClassificarFim(DetalheErroSintaxe d)
 		{
 			string msg = d.MensagemAntlr ?? "";
 
-			// ':' não existe mais na linguagem: é erro léxico, mas quase sempre é a sintaxe antiga "se(x):".
-			if (d.Simbolo == ":") return (TipoErroSintaxe.DoisPontosEmVezDeChave, d.Linha);
-			if (d.Lexico) return (TipoErroSintaxe.CaractereInvalido, d.Linha);
+			// '{' e '}' não existem na linguagem: aparecem como caractere inválido, mas o jogador está usando chaves.
+			if (d.Lexico)
+			{
+				if (d.Simbolo == "{" || d.Simbolo == "}") return (TipoErroSintaxe.UsouChaves, d.Linha, d.Simbolo);
+				return (TipoErroSintaxe.CaractereInvalido, d.Linha, d.Simbolo);
+			}
+
+			bool esperando = msg.Contains("expecting");
+			// Só a parte "esperada" interessa: a mensagem também cita o símbolo problemático ("extraneous input 'fim' ...").
+			string esperado = esperando ? msg.Substring(msg.IndexOf("expecting", StringComparison.Ordinal)) : "";
+			bool faltaToken = msg.StartsWith("missing ");
+			bool esperaFim = msg.StartsWith("missing 'fim'") || esperado.Contains("'fim'");
+			bool quebrouLinha = d.Linha > d.LinhaAnterior;
+
+			if (d.FimDoArquivo && d.SimboloAnterior == "") return (TipoErroSintaxe.CodigoVazio, Math.Max(1, d.Linha), "");
+			if (esperaFim && (d.FimDoArquivo || faltaToken)) return (TipoErroSintaxe.FaltaFim, d.LinhaAnterior, "");
+			if (d.Simbolo == "fim" && !esperaFim) return (TipoErroSintaxe.FimSobrando, d.Linha, "");
+
+			// "fim" seguido da palavra errada ou sem palavra: o parser sabe qual era a esperada.
+			if (d.SimboloAnterior == "fim" || faltaToken)
+			{
+				var esperadas = new List<string>();
+				// "missing 'se' at 'enquanto'": a palavra esperada é a primeira entre aspas.
+				var faltando = Regex.Match(msg, "^missing '([^']+)'");
+				string alvo = faltaToken ? (faltando.Success ? "'" + faltando.Groups[1].Value + "'" : "") : esperado;
+				foreach (var palavra in new[] { "se", "enquanto", "funcao" })
+					if (alvo.Contains("'" + palavra + "'")) esperadas.Add(palavra);
+				if (esperadas.Count == 1 && (d.SimboloAnterior == "fim" || faltaToken))
+					return (TipoErroSintaxe.FimErrado, d.Simbolo == "" ? d.LinhaAnterior : d.Linha, esperadas[0]);
+			}
+
+			if (msg.Contains("missing ':'")) return (TipoErroSintaxe.FaltaDoisPontos, d.LinhaAnterior, "");
+			if (quebrouLinha && esperando && msg.Contains("':'")) return (TipoErroSintaxe.FaltaDoisPontos, d.LinhaAnterior, "");
+
+			return ClassificarComum(d, msg, esperando, quebrouLinha);
+		}
+
+		// ---------------------------------------------------------------
+		// Estilo "{ }" (interpretador em inglês, por enquanto)
+		// ---------------------------------------------------------------
+		private static (TipoErroSintaxe tipo, int linha, string extra) ClassificarChaves(DetalheErroSintaxe d)
+		{
+			string msg = d.MensagemAntlr ?? "";
+
+			// ':' não existe nessa gramática: é erro léxico, mas quase sempre é a sintaxe com dois pontos.
+			if (d.Simbolo == ":") return (TipoErroSintaxe.DoisPontosEmVezDeChave, d.Linha, d.Simbolo);
+			if (d.Lexico) return (TipoErroSintaxe.CaractereInvalido, d.Linha, d.Simbolo);
 
 			bool esperando = msg.Contains("expecting");
 			bool esperaFechaChave = msg.Contains("missing '}'") || (esperando && msg.Contains("'}'"));
 			bool esperaAbreChave = msg.Contains("missing '{'") || (esperando && msg.Contains("'{'"));
-			// O erro só apareceu na linha seguinte: o jogador quebrou a linha sem fechar algo.
 			bool quebrouLinha = d.Linha > d.LinhaAnterior;
 
-			// A gramática exige ao menos um comando em cada bloco e no programa.
-			if (d.Simbolo == "}" && d.SimboloAnterior == "{") return (TipoErroSintaxe.BlocoVazio, d.LinhaAnterior);
-			if (d.FimDoArquivo && d.SimboloAnterior == "") return (TipoErroSintaxe.CodigoVazio, Math.Max(1, d.Linha));
-			if (d.FimDoArquivo && esperaFechaChave) return (TipoErroSintaxe.FaltaFecharBloco, d.LinhaAnterior);
-			if (d.FimDoArquivo) return (TipoErroSintaxe.CodigoTerminouCedo, d.LinhaAnterior);
-			if (msg.StartsWith("extraneous input '}'")) return (TipoErroSintaxe.ChaveSobrando, d.Linha);
-			if (msg.Contains("missing '}'")) return (TipoErroSintaxe.FaltaFecharBloco, d.LinhaAnterior);
-			if (esperaAbreChave && !esperaFechaChave) return (TipoErroSintaxe.FaltaAbrirBloco, d.LinhaAnterior);
-			if (msg.Contains("missing ')'")) return (TipoErroSintaxe.FaltaFecharParenteses, d.LinhaAnterior);
-			if (msg.Contains("missing '('")) return (TipoErroSintaxe.FaltaAbrirParenteses, d.Linha);
-			if (msg.Contains("missing ']'")) return (TipoErroSintaxe.FaltaFecharColchete, d.LinhaAnterior);
-			if (quebrouLinha && esperando && msg.Contains("')'")) return (TipoErroSintaxe.FaltaFecharParenteses, d.LinhaAnterior);
-			if (quebrouLinha && esperando && msg.Contains("']'")) return (TipoErroSintaxe.FaltaFecharColchete, d.LinhaAnterior);
-			if (msg.StartsWith("mismatched input")) return (TipoErroSintaxe.TermoInesperado, d.Linha);
-			if (msg.StartsWith("extraneous input")) return (TipoErroSintaxe.TermoSobrando, d.Linha);
-			if (msg.StartsWith("no viable alternative")) return (TipoErroSintaxe.ComandoDesconhecido, d.Linha);
-			return (TipoErroSintaxe.Generico, d.Linha);
+			// Nessa gramática cada bloco exige ao menos um comando.
+			if (d.Simbolo == "}" && d.SimboloAnterior == "{") return (TipoErroSintaxe.BlocoVazio, d.LinhaAnterior, "");
+			if (d.FimDoArquivo && d.SimboloAnterior == "") return (TipoErroSintaxe.CodigoVazio, Math.Max(1, d.Linha), "");
+			if (d.FimDoArquivo && esperaFechaChave) return (TipoErroSintaxe.FaltaFecharBloco, d.LinhaAnterior, "");
+			if (msg.StartsWith("extraneous input '}'")) return (TipoErroSintaxe.ChaveSobrando, d.Linha, "");
+			if (msg.Contains("missing '}'")) return (TipoErroSintaxe.FaltaFecharBloco, d.LinhaAnterior, "");
+			if (esperaAbreChave && !esperaFechaChave) return (TipoErroSintaxe.FaltaAbrirBloco, d.LinhaAnterior, "");
+
+			return ClassificarComum(d, msg, esperando, quebrouLinha);
+		}
+
+		// Erros que independem do estilo de bloco.
+		private static (TipoErroSintaxe tipo, int linha, string extra) ClassificarComum(DetalheErroSintaxe d, string msg, bool esperando, bool quebrouLinha)
+		{
+			if (d.FimDoArquivo) return (TipoErroSintaxe.CodigoTerminouCedo, d.LinhaAnterior, "");
+			if (msg.Contains("missing ')'")) return (TipoErroSintaxe.FaltaFecharParenteses, d.LinhaAnterior, "");
+			if (msg.Contains("missing '('")) return (TipoErroSintaxe.FaltaAbrirParenteses, d.Linha, "");
+			if (msg.Contains("missing ']'")) return (TipoErroSintaxe.FaltaFecharColchete, d.LinhaAnterior, "");
+			if (quebrouLinha && esperando && msg.Contains("')'")) return (TipoErroSintaxe.FaltaFecharParenteses, d.LinhaAnterior, "");
+			if (quebrouLinha && esperando && msg.Contains("']'")) return (TipoErroSintaxe.FaltaFecharColchete, d.LinhaAnterior, "");
+			if (msg.StartsWith("mismatched input")) return (TipoErroSintaxe.TermoInesperado, d.Linha, d.Simbolo);
+			if (msg.StartsWith("extraneous input")) return (TipoErroSintaxe.TermoSobrando, d.Linha, d.Simbolo);
+			if (msg.StartsWith("no viable alternative")) return (TipoErroSintaxe.ComandoDesconhecido, d.Linha, d.Simbolo);
+			return (TipoErroSintaxe.Generico, d.Linha, d.Simbolo);
 		}
 	}
 

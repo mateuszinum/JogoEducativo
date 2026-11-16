@@ -123,6 +123,9 @@ namespace Grimorio.Interpretador.Idiomas
 	/// <summary>Mensagens de erro de sintaxe em inglês (sintaxe com chaves { }).</summary>
 	public sealed class TradutorErrosIngles : TradutorErrosSintaxe
 	{
+		// O interpretador em inglês ainda usa { }. Quando ele adotar ":" + "end if", troque para false.
+		protected override bool EstiloChaves => true;
+
 		protected override ErroCodigo? DicaEspecifica(DetalheErroSintaxe d)
 		{
 			if (d.Simbolo == "end" || d.SimboloAnterior == "end")
@@ -142,6 +145,11 @@ namespace Grimorio.Interpretador.Idiomas
 			TipoErroSintaxe.FaltaFecharParenteses => "Missing closing parenthesis ')'.",
 			TipoErroSintaxe.FaltaAbrirParenteses => "Missing opening parenthesis '('.",
 			TipoErroSintaxe.FaltaFecharColchete => "Missing ']' to close the list.",
+			TipoErroSintaxe.UsouChaves => "Blocks use ':' at the end of the line and an 'end' keyword to close, not braces.",
+			TipoErroSintaxe.FaltaDoisPontos => "Missing ':' at the end of this structure.",
+			TipoErroSintaxe.FaltaFim => "A block was not closed with its 'end' keyword.",
+			TipoErroSintaxe.FimSobrando => "This 'end' is extra: there is no open block for it to close.",
+			TipoErroSintaxe.FimErrado => $"After 'end' the word '{s}' is missing.",
 			TipoErroSintaxe.ChaveSobrando => "This '}' is extra: there is no open block for it to close.",
 			TipoErroSintaxe.BlocoVazio => "This block is empty. Put at least one command between '{' and '}' (comments don't count).",
 			TipoErroSintaxe.CodigoVazio => "There are no commands to run (comments are ignored).",

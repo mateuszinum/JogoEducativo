@@ -25,12 +25,19 @@ const PERFIS := {
 	# PORTUGUÊS — interpretador backend-extensao (branch Panorama-Geral)
 	# =====================================================================
 	"pt": {
-		"abre_bloco": "{",
-		"fecha_bloco": "}",
-		# estrutura -> tem condição entre parênteses? (usado pelo AssistenteBlocos)
+		# Estilo dos blocos (usado pelo AssistenteBlocos):
+		#   "fim"    -> "se(x):" ... "fim se"   (abre com ":" e fecha com "fim <estrutura>")
+		#   "chaves" -> "se(x) {" ... "}"
+		"estilo_bloco": "fim",
+		"abre_bloco": ":",
+		"fecha_bloco": "fim",
+		# estrutura que abre bloco -> palavra que a fecha ("senao" e "senao se" continuam o bloco do "se")
+		"fecha_estrutura": {"se": "fim se", "enquanto": "fim enquanto", "funcao": "fim funcao"},
+		# estrutura -> tem condição entre parênteses?
 		"estruturas_bloco": {"senao se": true, "se": true, "senao": false, "enquanto": true},
+		"continuacoes": ["senao se", "senao"],
 		"tipos_funcao": ["vazio", "int", "float", "bool", "string", "Inimigo", "Arena", "Ataque", "Direcao"],
-		"palavras_controle": ["se", "senao", "enquanto", "retorna", "e", "ou"],
+		"palavras_controle": ["se", "senao", "fim", "enquanto", "retorna", "funcao", "e", "ou"],
 		"palavras_tipo": ["int", "float", "bool", "string", "vazio", "Verdadeiro", "Falso", "Nulo", "Inimigo", "Arena", "Ataque", "Direcao", "Vetor", "de", "cinto", "mochila"],
 		"constantes": [
 			"Cima", "Baixo", "Direita", "Esquerda",
@@ -48,9 +55,10 @@ const PERFIS := {
 		"funcoes_membro": ["usarItem", "colocarItem"],
 		"termos_autocomplete": {
 			# --- Estruturas de controle ---
-			# Ao aceitar, o AssistenteBlocos monta "{", corpo e "}" em linhas próprias.
+			# Ao aceitar, o AssistenteBlocos acrescenta ":", a linha do corpo e o "fim ..." alinhado.
 			"se()": [1, "Loop e Condicional"], "senao se()": [1, "Loop e Condicional"], "senao": [0, "Loop e Condicional"],
-			"enquanto()": [1, "Loop e Condicional"],
+			"enquanto()": [1, "Loop e Condicional"], "fim enquanto": [0, "Loop e Condicional"], "fim se": [0, "Loop e Condicional"],
+			"fim funcao": [0, "Funções"],
 			# --- Tipos e valores ---
 			"int": [0, "Variáveis"], "float": [0, "Variáveis"], "bool": [0, "Variáveis"], "Nulo": [0, "Variáveis"], "string": [0, "Variáveis"], "vazio": [0, "Variáveis"],
 			"Verdadeiro": [0, ""], "Falso": [0, ""], "Inimigo": [0, "Variáveis"], "Arena": [0, "Variáveis"], "Ataque": [0, "Variáveis"], "Direcao": [0, "Variáveis"],
@@ -79,6 +87,7 @@ const PERFIS := {
 	# Só é usado quando o InterpretadorServico reportar IdiomaEfetivo() == "en".
 	# =====================================================================
 	"en": {
+		"estilo_bloco": "chaves",
 		"abre_bloco": "{",
 		"fecha_bloco": "}",
 		"estruturas_bloco": {"else if": true, "if": true, "else": false, "while": true},

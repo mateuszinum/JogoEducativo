@@ -262,7 +262,7 @@ func _on_code_edit_gui_input(event: InputEvent) -> void:
 			code_edit.add_theme_font_size_override("font_size", clamp(tamanho_atual - 2, tamanho_fonte_minimo, tamanho_fonte_maximo))
 			get_viewport().set_input_as_handled()
 	
-	# Blocos com chaves em linhas próprias (ver AssistenteBlocos).
+	# Blocos (ver AssistenteBlocos): "se(x):" + corpo + "fim se" alinhados, no estilo do idioma.
 	# Precisa rodar ANTES do CodeEdit processar a tecla, por isso não há await antes daqui.
 	if event is InputEventKey and event.pressed and code_edit.editable:
 		var completando = code_edit.get_code_completion_selected_index() != -1
@@ -271,20 +271,10 @@ func _on_code_edit_gui_input(event: InputEvent) -> void:
 				code_edit.accept_event()
 				return
 
-	# Ao digitar '}' sozinho na linha, recua um nível de indentação.
-	if event is InputEventKey and event.pressed and event.unicode == LinguagemDB.perfil()["fecha_bloco"].unicode_at(0):
+	# Depois de digitar um caractere: se a linha virou um "fim se" (ou "senao:"), alinha com o bloco dela.
+	if event is InputEventKey and event.pressed and event.unicode >= 32 and code_edit.editable:
 		await get_tree().process_frame
-		var linha_fecha = code_edit.get_caret_line()
-		var texto_fecha = code_edit.get_line(linha_fecha)
-		if texto_fecha.strip_edges() == LinguagemDB.perfil()["fecha_bloco"]:
-			var recuado = ""
-			if texto_fecha.begins_with("\t"):
-				recuado = texto_fecha.substr(1)
-			elif texto_fecha.begins_with("    "):
-				recuado = texto_fecha.substr(4)
-			if recuado != "":
-				code_edit.set_line(linha_fecha, recuado)
-				code_edit.set_caret_column(recuado.length())
+		AssistenteBlocos.alinhar_fechamento(code_edit)
 
 	# Mantém a indentação ao quebrar linha (não quando o Enter só aceitou uma sugestão do autocomplete).
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ENTER and code_edit.get_code_completion_selected_index() == -1:
@@ -305,7 +295,7 @@ func _on_code_edit_gui_input(event: InputEvent) -> void:
 				else:
 					break
 					
-			if texto_linha_anterior.strip_edges().ends_with(LinguagemDB.perfil()["abre_bloco"]):
+			if AssistenteBlocos.linha_abre_bloco(texto_linha_anterior):
 				indentacao_detectada += "\t"
 				
 			if indentacao_detectada != "":
@@ -409,9 +399,14 @@ func _on_code_completion_requested() -> void:
 	var current_col = code_edit.get_caret_column()
 	var line_text = code_edit.get_line(current_line).substr(0, current_col)
 
+	# Sem sugestões numa linha "fim se" / "fim enquanto" / "fim funcao" já escrita.
+	if AssistenteBlocos.eh_linha_fim(line_text):
+		code_edit.cancel_code_completion()
+		return
+
 	var termos = LinguagemDB.termos_autocomplete()
 	var regex = RegEx.new()
-	regex.compile("[a-zA-Z0-9_\\.]+$") 
+	regex.compile("[a-zA-Z0-9_\\.]+$")
 	var match = regex.search(line_text)
 
 	if not match:
