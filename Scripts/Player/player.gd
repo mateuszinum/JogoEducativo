@@ -259,7 +259,7 @@ func configurar_modo_labirinto(recurso: ItemData) -> void:
 
 func consumir_pocao(pocao_usada : Resource) -> void:
 	var id_pocao = pocao_usada.nome
-	var nome_exibido = tr(id_pocao)
+	var nome_exibido = tr(pocao_usada.nome_display) if pocao_usada.nome_display != "" else tr(id_pocao)
 	var cor_ui : Color = Color.WHITE
 	var tempo_ui : float = 20.0
 	var icone_ui : Texture2D = pocao_usada.icone
@@ -268,6 +268,7 @@ func consumir_pocao(pocao_usada : Resource) -> void:
 	match id_pocao:
 		"PocaoDeCura":
 			health = Atributos.max_health
+			health_changed.emit(health)
 			criar_timer = false
 			
 		"PocaoDeVelocidade":

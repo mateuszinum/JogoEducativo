@@ -26,8 +26,9 @@ metadata/_custom_type_script = "uid://c8bxs1ja34fbl"
 [resource]
 script = ExtResource("5_xdk6l")
 nome = "PocaoDeInvencibilidade"
+nome_display = "PRODUTO_COMERCIANTE_INVENCIBILIDADE_NOME"
 icone = ExtResource("2_y3qmh")
-descricao_simples = "Uma poção da boa, te faz desviar de tudo por 20 segundos"
+descricao_simples = "PRODUTO_COMERCIANTE_INVENCIBILIDADE_DESC"
 custo_item_simples = ExtResource("1_adh7t")
 custo_quantidade_simples = 4
 niveis = Array[ExtResource("3_we4wg")]([SubResource("Resource_btodh"), SubResource("Resource_ji3o2"), SubResource("Resource_6x1o3")])

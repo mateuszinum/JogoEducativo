@@ -26,8 +26,9 @@ metadata/_custom_type_script = "uid://c8bxs1ja34fbl"
 [resource]
 script = ExtResource("5_i25n8")
 nome = "PocaoDeAniquilacao"
+nome_display = "PRODUTO_COMERCIANTE_ANIQUILACAO_NOME"
 icone = ExtResource("2_27x76")
-descricao_simples = "Evapora todos à sua vista."
+descricao_simples = "PRODUTO_COMERCIANTE_ANIQUILACAO_DESC"
 custo_item_simples = ExtResource("1_vo7vu")
 custo_quantidade_simples = 7
 niveis = Array[ExtResource("3_jtdae")]([SubResource("Resource_btodh"), SubResource("Resource_ji3o2"), SubResource("Resource_6x1o3")])
