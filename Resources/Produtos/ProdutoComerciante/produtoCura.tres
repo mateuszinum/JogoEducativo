@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ProdutoLoja" format=3 uid="uid://b00x6w0s0mq1m"]
 
-[ext_resource type="Resource" uid="uid://ciih8qpmcof52" path="res://Resources/Drop/Magma.tres" id="1_ajr3f"]
+[ext_resource type="Resource" uid="uid://v0m7wiak3fnn" path="res://Resources/Drop/Moeda.tres" id="1_ajr3f"]
 [ext_resource type="Texture2D" uid="uid://d0nje1u2phud3" path="res://Assets/Asset Packs/potions/potion22.png" id="2_dsywt"]
 [ext_resource type="Script" uid="uid://c8bxs1ja34fbl" path="res://Scripts/Produtos/nivel_upgrade.gd" id="3_23xct"]
 [ext_resource type="Resource" uid="uid://cucl72qui0okn" path="res://Resources/Drop/Couro.tres" id="4_l3o1t"]
@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://c8bxs1ja34fbl"
 
 [resource]
 script = ExtResource("5_mlh60")
-nome = "Poção de Cura"
+nome = "PocaoDeCura"
 icone = ExtResource("2_dsywt")
 descricao_simples = "Uma poção da boa, restaura completamente a sua saúde"
 custo_item_simples = ExtResource("1_ajr3f")

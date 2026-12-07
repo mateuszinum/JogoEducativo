@@ -25,9 +25,9 @@ metadata/_custom_type_script = "uid://c8bxs1ja34fbl"
 
 [resource]
 script = ExtResource("5_qpkoa")
-nome = "Poção de Força"
+nome = "PocaoDeForca"
 icone = ExtResource("2_s415x")
-descricao_simples = "Uma poção da boa, duplica seu dano por 20 segundos (só provando para saber quanto aumenta ) )"
+descricao_simples = "Uma poção da boa, duplica seu dano por 20 segundos (só provando para saber quanto aumenta )"
 custo_item_simples = ExtResource("1_0xly7")
 custo_quantidade_simples = 2
 niveis = Array[ExtResource("3_0604w")]([SubResource("Resource_btodh"), SubResource("Resource_ji3o2"), SubResource("Resource_6x1o3")])

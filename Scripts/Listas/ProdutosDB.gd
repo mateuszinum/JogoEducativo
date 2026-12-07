@@ -2,11 +2,15 @@ extends Node
 
 @export var lista_de_produtos: Array[ProdutoLoja] = []
 
-func get_produto(nome_procurado: String) -> ProdutoLoja:
-	var nome_limpo = nome_procurado.to_lower().strip_edges()
+func get_produto(identificador: String) -> ProdutoLoja:
+	var id_limpo = identificador.to_lower().strip_edges()
 	
 	for produto in lista_de_produtos:
-		if produto != null and produto.nome.to_lower().strip_edges() == nome_limpo:
+		if produto == null:
+			continue
+		if produto.nome.to_lower().strip_edges() == id_limpo:
+			return produto
+		if TranslationServer.translate(produto.nome).to_lower().strip_edges() == id_limpo:
 			return produto
 			
 	return null

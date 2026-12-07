@@ -258,39 +258,40 @@ func configurar_modo_labirinto(recurso: ItemData) -> void:
 			ui_recurso_labirinto.setup(recurso)
 
 func consumir_pocao(pocao_usada : Resource) -> void:
-	var nome_pocao = pocao_usada.nome
+	var id_pocao = pocao_usada.nome
+	var nome_exibido = tr(id_pocao)
 	var cor_ui : Color = Color.WHITE
 	var tempo_ui : float = 20.0
 	var icone_ui : Texture2D = pocao_usada.icone
 	var criar_timer : bool = true
 	
-	match nome_pocao:
-		"Poção de Cura":
+	match id_pocao:
+		"PocaoDeCura":
 			health = Atributos.max_health
 			criar_timer = false
 			
-		"Poção de Velocidade":
+		"PocaoDeVelocidade":
 			if tempo_velocidade <= 0.0:
 				Atributos.tempo_tick /= 2.0
 			tempo_velocidade += 20.0
 			
 			cor_ui = Color.AQUA
 			
-		"Poção de Força":
+		"PocaoDeForca":
 			if tempo_forca <= 0.0:
 				Atributos.forca_multiplier *= 2.0
 			tempo_forca += 20.0
 			
 			cor_ui = Color.RED
 				  
-		"Poção de Invencibilidade":
+		"PocaoDeInvencibilidade":
 			if tempo_imortalidade <= 0.0:
 				Constantes.JOGADOR_IMORTAL = true
 			tempo_imortalidade += 20.0
 			
 			cor_ui = Color.GOLD
 			
-		"Poção de Aniquilação":
+		"PocaoDeInvencibilidade":
 			var inimigos = get_tree().get_nodes_in_group("Enemy")
 			for inimigo in inimigos:
 				if is_instance_valid(inimigo):
@@ -300,7 +301,7 @@ func consumir_pocao(pocao_usada : Resource) -> void:
 	if criar_timer:
 		var container_pocoes = get_tree().get_first_node_in_group("UI_Pocoes")
 		if container_pocoes and container_pocoes.has_method("adicionar_pocao"):
-			container_pocoes.adicionar_pocao(nome_pocao, icone_ui, tempo_ui, cor_ui)
+			container_pocoes.adicionar_pocao(nome_exibido, icone_ui, tempo_ui, cor_ui)
 
 
 func _process(delta: float) -> void:

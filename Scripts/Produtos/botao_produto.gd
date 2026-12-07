@@ -339,9 +339,9 @@ func efetivar_compra() -> void:
 func carregar_dados_do_tooltip() -> void:
 	if %TooltipNome: 
 		if produto.nome_display.strip_edges() != "":
-			%TooltipNome.text = produto.nome_display
+			%TooltipNome.text = tr(produto.nome_display)
 		else:
-			%TooltipNome.text = produto.nome
+			%TooltipNome.text = tr(produto.nome)
 
 	var texto_final: String = ""
 	var item_custo: ItemData = null

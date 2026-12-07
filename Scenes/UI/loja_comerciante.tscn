@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://nwlembxi1jr" path="res://Assets/UI/BaseLoja/EstandeComerciante.png" id="3_fr10v"]
 [ext_resource type="AudioStream" uid="uid://23s446m4cgsm" path="res://Audio/SFX/UI/AbrirCinto.wav" id="3_pvuae"]
 [ext_resource type="AudioStream" uid="uid://thachuvux1aa" path="res://Audio/SFX/UI/AbrirMochila.wav" id="4_0s06y"]
-[ext_resource type="Resource" uid="uid://3j6lmlig7071" path="res://Resources/Produtos/ProdutoComerciante/produtoPressa.tres" id="4_l04tu"]
+[ext_resource type="Resource" uid="uid://3j6lmlig7071" path="res://Resources/Produtos/ProdutoComerciante/produtoVelocidade.tres" id="4_l04tu"]
 [ext_resource type="FontFile" uid="uid://cnj1apyeng1e5" path="res://Assets/Fonts/GrapeSoda.ttf" id="4_qonm2"]
 [ext_resource type="Texture2D" uid="uid://12v4dqdspu36" path="res://Assets/UI/BaseLoja/MochilaGrafico.png" id="4_ruy3p"]
 [ext_resource type="Texture2D" uid="uid://dmrxy5cmu33c2" path="res://Assets/UI/BaseLoja/BoardTopo.png" id="5_4h44i"]

@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://c8bxs1ja34fbl"
 
 [resource]
 script = ExtResource("5_xdk6l")
-nome = "Poção de Invencibilidade"
+nome = "PocaoDeInvencibilidade"
 icone = ExtResource("2_y3qmh")
 descricao_simples = "Uma poção da boa, te faz desviar de tudo por 20 segundos"
 custo_item_simples = ExtResource("1_adh7t")

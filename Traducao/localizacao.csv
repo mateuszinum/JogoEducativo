@@ -243,16 +243,16 @@ DIALOGO_TUTORIAL_SECAO_CODIGO,"Essa é a seção de código, aqui é onde você 
 DIALOGO_TUTORIAL_EXPLICACAO_SEQUENCIA,"O livro realiza em sequência todas instruções escritas nele. Quando você estiver certo do seu algoritmo, rode o código!","The book executes in sequence all the instructions written in it. When you are confident in your algorithm, run the code!"
 DIALOGO_TUTORIAL_DUVIDA_SAIR_DE_CASA,"Preciso sair de casa, vou usar minha magia de movimento. ","I need to leave the house, I will use my movement magic."
 DIALOGO_TUTORIAL_DUVIDA_EXPLICACAO_MOVER,"Para andar, basta eu escrever em sequência vários ""mover(Cima)"", ""mover(Baixo)"", ""mover(Direita)"" ou ""mover(Esquerda)"". Fazendo isso, eu consigo andar para Cima, Baixo, Direita ou Esquerda (respectivamente)!","To walk, I simply write a sequence of 'move(Up)', 'move(Down)', 'move(Right)', or 'move(Left)'. This way, I can move Up, Down, Right, or Left accordingly."
-PRODUTO_COMERCIANTE_CURA_NOME,PocaoDeCura,CurePotion
-PRODUTO_COMERCIANTE_CURA_DESC,Uma poção da boa,A good potion
-PRODUTO_COMERCIANTE_DANO_NOME,PocaoDeDano,PowerPotion
-PRODUTO_COMERCIANTE_DANO_DESC,"Uma poção da boa, aumenta seu dano (só provando para saber quanto aumenta ;) )","A really good potion it boosts your damage (you'll have to try it to find out exactly how much ;) )"
-PRODUTO_COMERCIANTE_FURIA_NOME,PocaoDeFuria,RagePotion
-PRODUTO_COMERCIANTE_FURIA_DESC,Fique extremamente zangado (dano e velocidade aumentam!!!!),Get extremely angry (damage and speed increase!!!!)
-PRODUTO_COMERCIANTE_VELOCIDADE_NOME,PocaoDeVelocidade,SpeedPotion
+PRODUTO_COMERCIANTE_CURA_NOME,Poção de Cura,Healing Potion
+PRODUTO_COMERCIANTE_CURA_DESC,Uma poção da boa, restaura completamente a sua saúde,This potion hits different. It fully restores your health.
+PRODUTO_COMERCIANTE_FORCA_NOME,Poção de Força,Strength Potion
+PRODUTO_COMERCIANTE_FORCA_DESC,Uma poção da boa, duplica seu dano por 20 segundos (só provando para saber quanto aumenta ),"A really good potion it boosts your damage (you'll have to try it to find out exactly how much ;) )"
+PRODUTO_COMERCIANTE_INVENCIBILIDADE_NOME,Poção de Invencibilidade,Invincibility Potion
+PRODUTO_COMERCIANTE_INVENCIBILIDADE_DESC,Uma poção da boa, te faz desviar de tudo por 20 segundos,This potion hits different. You dodge everything for 20 seconds.
+PRODUTO_COMERCIANTE_VELOCIDADE_NOME,Poção de Velocidade,Speed Potion
 PRODUTO_COMERCIANTE_VELOCIDADE_DESC,Dá le pau nesse carrinho marcos!!!! (aumenta sua velocidade de movimento e tiro no geral),increases your overall movement and firing speed
-PRODUTO_COMERCIANTE_FORTALECIMENTO_NOME,PocaoDeFortalecimento,FortificationPotion
-PRODUTO_COMERCIANTE_FORTALECIMENTO_DESC,"Uma poção da boa, vai te deixar cheio( aumento temporario da vida) ","A top-notch potion—it'll fill you right up (temporary health boost)."
+PRODUTO_COMERCIANTE_ANIQUILACAO_NOME,Poção de Aniquilação,Annihilation Potion
+PRODUTO_COMERCIANTE_ANIQUILACAO_DESC,Evapora todos à sua vista.,Evaporates everyone in sight.
 PRODUTO_ARVORE_AUTOMACAO1_NOME,Automação 1,Automação 1
 PRODUTO_ARVORE_AUTOMACAO1_DESC,"Escape da arena através do código!
 

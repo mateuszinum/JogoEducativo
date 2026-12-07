@@ -304,7 +304,8 @@ class Partida:
 				printerr("ERRO: Função 'carregar_arena_via_codigo' não encontrada em jogo.gd")
 		else:
 			tree.call_group("Terminal", "mostrar_erro", "A arena '" + nome + "' não foi encontrada no banco de dados.")
-
+			return
+			
 class Jogador:
 	static func mover_via_codigo(direcao: String) -> bool:
 		var tree = Engine.get_main_loop()
@@ -444,15 +445,28 @@ class Produtos:
 			tree.call_group("Terminal", "mostrar_erro", "O item '" + item + "' não foi catalogado.")
 			return
 		
-		var compra_aprovada = false
+		var lista_atual = Inventario.get_lista_ativa()
+		var tem_espaco = false
+		for slot in lista_atual:
+			if slot == null:
+				tem_espaco = true
+				break
+		
+		if not tem_espaco:
+			if Constantes.DEBUG: 
+				print("Este compartimento está cheio!")
+			return false
+		
+		var compra_aprovada = Inventario.tentar_comprar_via_botao(produto_data)
 		
 		if compra_aprovada:
-			if Constantes.DEBUG: print("Compra de " + item + " efetuada com sucesso!")
+			if Constantes.DEBUG: 
+				print("Compra de " + item + " efetuada com sucesso!")
+			return true
 		else:
-			if Inventario.get_lista_ativa().size() >= Inventario.get_capacidade_maxima():
-				if Constantes.DEBUG: print("Este compartimento está cheio!")
-			else:
-				if Constantes.DEBUG: print("Compra não efetuada, te falta o seguinte recurso: " + str(produto_data.custo_quantidade_simples) + " " + produto_data.custo_item_simples.nome)
+			if Constantes.DEBUG: 
+				print("Compra não efetuada, te falta o seguinte recurso: " + str(produto_data.custo_quantidade_simples) + " " + produto_data.custo_item_simples.nome)
+			return false
 	
 	static func usar_item_mochila():
 		if Inventario.inventario_ativo != Inventario.TipoInventario.MOCHILA:
