@@ -53,6 +53,12 @@ namespace Grimorio.Interpretador
 		/// <summary>true se a gramática do idioma usa { } para blocos; false para ":" + "fim se/enquanto/funcao".</summary>
 		protected virtual bool EstiloChaves => false;
 
+		/// <summary>Palavra que fecha os blocos no estilo ":" ("fim" em português, "end" em inglês).</summary>
+		protected virtual string PalavraFim => "fim";
+
+		/// <summary>Palavras que vêm depois da PalavraFim, na ordem se/enquanto/função ("fim se"; "end if").</summary>
+		protected virtual string[] EstruturasFim => new[] { "se", "enquanto", "funcao" };
+
 		/// <summary>Texto da mensagem. `extra` é o símbolo problemático (pode ser vazio) ou, em FimErrado, a palavra esperada.</summary>
 		protected abstract string Texto(TipoErroSintaxe tipo, string extra);
 
@@ -71,7 +77,7 @@ namespace Grimorio.Interpretador
 		// ---------------------------------------------------------------
 		// Estilo ":" + "fim se" / "fim enquanto" / "fim funcao"
 		// ---------------------------------------------------------------
-		private static (TipoErroSintaxe tipo, int linha, string extra) ClassificarFim(DetalheErroSintaxe d)
+		private (TipoErroSintaxe tipo, int linha, string extra) ClassificarFim(DetalheErroSintaxe d)
 		{
 			string msg = d.MensagemAntlr ?? "";
 
@@ -86,23 +92,23 @@ namespace Grimorio.Interpretador
 			// Só a parte "esperada" interessa: a mensagem também cita o símbolo problemático ("extraneous input 'fim' ...").
 			string esperado = esperando ? msg.Substring(msg.IndexOf("expecting", StringComparison.Ordinal)) : "";
 			bool faltaToken = msg.StartsWith("missing ");
-			bool esperaFim = msg.StartsWith("missing 'fim'") || esperado.Contains("'fim'");
+			bool esperaFim = msg.StartsWith($"missing '{PalavraFim}'") || esperado.Contains($"'{PalavraFim}'");
 			bool quebrouLinha = d.Linha > d.LinhaAnterior;
 
 			if (d.FimDoArquivo && d.SimboloAnterior == "") return (TipoErroSintaxe.CodigoVazio, Math.Max(1, d.Linha), "");
 			if (esperaFim && (d.FimDoArquivo || faltaToken)) return (TipoErroSintaxe.FaltaFim, d.LinhaAnterior, "");
-			if (d.Simbolo == "fim" && !esperaFim) return (TipoErroSintaxe.FimSobrando, d.Linha, "");
+			if (d.Simbolo == PalavraFim && !esperaFim) return (TipoErroSintaxe.FimSobrando, d.Linha, "");
 
 			// "fim" seguido da palavra errada ou sem palavra: o parser sabe qual era a esperada.
-			if (d.SimboloAnterior == "fim" || faltaToken)
+			if (d.SimboloAnterior == PalavraFim || faltaToken)
 			{
 				var esperadas = new List<string>();
 				// "missing 'se' at 'enquanto'": a palavra esperada é a primeira entre aspas.
 				var faltando = Regex.Match(msg, "^missing '([^']+)'");
 				string alvo = faltaToken ? (faltando.Success ? "'" + faltando.Groups[1].Value + "'" : "") : esperado;
-				foreach (var palavra in new[] { "se", "enquanto", "funcao" })
+				foreach (var palavra in EstruturasFim)
 					if (alvo.Contains("'" + palavra + "'")) esperadas.Add(palavra);
-				if (esperadas.Count == 1 && (d.SimboloAnterior == "fim" || faltaToken))
+				if (esperadas.Count == 1 && (d.SimboloAnterior == PalavraFim || faltaToken))
 					return (TipoErroSintaxe.FimErrado, d.Simbolo == "" ? d.LinhaAnterior : d.Linha, esperadas[0]);
 			}
 

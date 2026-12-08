@@ -59,12 +59,13 @@ static func analisar_cabecalho(texto: String) -> Dictionary:
 			}
 
 	# Declaração de função: [Vetor de] <tipo> nome(parametros)
-	regex.compile("^(?:Vetor\\s+de\\s+)?(?:" + "|".join(perfil["tipos_funcao"]) + ")\\s+[A-Za-z_][A-Za-z0-9_]*\\s*\\((.*)\\)$")
+	var vetor: String = perfil["palavra_vetor"].replace(" ", "\\s+")
+	regex.compile("^(?:" + vetor + "\\s+)?(?:" + "|".join(perfil["tipos_funcao"]) + ")\\s+[A-Za-z_][A-Za-z0-9_]*\\s*\\((.*)\\)$")
 	if regex.search(t):
 		return {
-			"tipo": "funcao",
+			"tipo": perfil["palavra_funcao"],
 			"continuacao": false,
-			"fecha": perfil["fecha_estrutura"].get("funcao", ""),
+			"fecha": perfil["fecha_estrutura"].get(perfil["palavra_funcao"], ""),
 			"com_condicao": false,
 			"condicao": "",
 			"abre_parenteses": texto.find("("),
@@ -122,7 +123,7 @@ static func expandir_bloco(ce: CodeEdit, linha: int) -> void:
 	elif not _tem_corpo(ce, linha):
 		var extra = "\n" + ind + "\t"
 		if linha_se != -1 and not bloco_fechado(ce, linha_se):
-			extra += "\n" + ind + LinguagemDB.perfil()["fecha_estrutura"]["se"]
+			extra += "\n" + ind + LinguagemDB.perfil()["fecha_estrutura"][LinguagemDB.perfil()["palavra_se"]]
 		ce.insert_text(extra, linha, fim_linha)
 	ce.end_complex_operation()
 
@@ -229,7 +230,7 @@ static func linha_da_abertura(ce: CodeEdit, linha: int) -> int:
 ## Linha do "se" ao qual um "senao"/"senao se" na `linha` pertence (ou -1).
 static func _linha_do_se(ce: CodeEdit, linha: int) -> int:
 	var abertura = linha_da_abertura(ce, linha)
-	if abertura != -1 and analisar_cabecalho(ce.get_line(abertura)).get("tipo", "") == "se":
+	if abertura != -1 and analisar_cabecalho(ce.get_line(abertura)).get("tipo", "") == LinguagemDB.perfil()["palavra_se"]:
 		return abertura
 	return -1
 

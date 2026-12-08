@@ -98,7 +98,8 @@ namespace Grimorio.Interpretador.Idiomas
 
 		// MAIN PLAYER ACTIONS
 		public void Move(string direction) => _ponte.Mover(Dir(direction));
-		public void Attack(string target, string type) => _ponte.Atacar(target, Atk(type));
+		// O alvo é o id do inimigo ou "Null": o jogo espera "Nulo", como no português.
+		public void Attack(string target, string type) => _ponte.Atacar(TabelaTermosIngles.ParaCanonico(TabelaTermosIngles.TextosDoJogo, target), Atk(type));
 		public void Escape() => _ponte.Escapar();
 		public void EnterArena(string arena) => _ponte.EntrarArena(Arena(arena));
 
@@ -127,8 +128,6 @@ namespace Grimorio.Interpretador.Idiomas
 		public void UseBackpackItem() => _ponte.UsarItemMochila();
 		public void Buy(string item) => _ponte.Comprar(Item(item));
 		public void SellAll() => _ponte.VenderTudo();
-		public void PutItemInBackpack(string item) => _ponte.ColocarItemMochila(Item(item));
-		public void PutItemInBelt(string item, int idx) => _ponte.ColocarItemCinto(Item(item), idx);
 
 		// OBJECT ATTRIBUTES — o nome volta do jogo em português; o jogador compara com "Skeleton", etc.
 		public string GetEnemyName(string enemyId) => TabelaTermosIngles.ParaIngles(_ponte.ObterNomeInimigo(enemyId));

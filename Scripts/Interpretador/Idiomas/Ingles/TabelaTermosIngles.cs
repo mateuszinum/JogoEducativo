@@ -54,7 +54,11 @@ namespace Grimorio.Interpretador.Idiomas
 
 		public static readonly IReadOnlyDictionary<string, string> Itens = new Dictionary<string, string>
 		{
-			["HealthPotion"] = "PocaoDeVida",
+			["HealingPotion"] = "PocaoDeCura",
+			["SpeedPotion"] = "PocaoDeVelocidade",
+			["StrengthPotion"] = "PocaoDeForca",
+			["InvincibilityPotion"] = "PocaoDeInvencibilidade",
+			["AnnihilationPotion"] = "PocaoDeAniquilacao",
 		};
 
 		public static readonly IReadOnlyDictionary<string, string> Recursos = new Dictionary<string, string>
@@ -89,11 +93,11 @@ namespace Grimorio.Interpretador.Idiomas
 			["return"] = Interpretador.CategoriasDestaque.Retorna,
 		};
 
-		/// <summary>Textos que o jogo devolve em português e que o jogador inglês vê (ex.: alvo.name).</summary>
+		/// <summary>Textos que o jogo usa em português e que o jogador inglês vê ou digita (ex.: alvo.name, attack(Null, ...)). Inglês → canônico, como as outras tabelas.</summary>
 		public static readonly IReadOnlyDictionary<string, string> TextosDoJogo = new Dictionary<string, string>
 		{
-			["Inimigo Desconhecido"] = "Unknown Enemy",
-			["Nulo"] = "Null",
+			["Unknown Enemy"] = "Inimigo Desconhecido",
+			["Null"] = "Nulo",
 		};
 
 		// Tabelas invertidas (canônico → inglês), montadas uma vez.
@@ -120,17 +124,19 @@ namespace Grimorio.Interpretador.Idiomas
 			=> categoriaIngles != null && CategoriasDestaque.TryGetValue(categoriaIngles, out var c) ? c : categoriaIngles ?? "";
 	}
 
-	/// <summary>Mensagens de erro de sintaxe em inglês (sintaxe com chaves { }).</summary>
+	/// <summary>Mensagens de erro de sintaxe em inglês (blocos com ":" e "end if / end while / end function").</summary>
 	public sealed class TradutorErrosIngles : TradutorErrosSintaxe
 	{
-		// O interpretador em inglês ainda usa { }. Quando ele adotar ":" + "end if", troque para false.
-		protected override bool EstiloChaves => true;
+		protected override string PalavraFim => "end";
+		protected override string[] EstruturasFim => new[] { "if", "while", "function" };
 
 		protected override ErroCodigo? DicaEspecifica(DetalheErroSintaxe d)
 		{
-			if (d.Simbolo == "end" || d.SimboloAnterior == "end")
-				return new ErroCodigo(d.Simbolo == "end" ? d.Linha : d.LinhaAnterior,
-					"The word 'end' is not used. Close the block with '}' (e.g. if(x) { ... }).");
+			// "function" só existe em "end function": quem escreve "function name()" está declarando função no estilo errado.
+			if (d.Simbolo == "function" && d.SimboloAnterior != "end")
+				return new ErroCodigo(d.Linha, "The word 'function' is only used in 'end function'. To declare a function write the return type and the name, e.g.: void walk():");
+			if (d.Simbolo == "else")
+				return new ErroCodigo(d.Linha, "'else' must come right after the block of an 'if' (or 'else if'), before 'end if'.");
 			return null;
 		}
 
@@ -139,19 +145,14 @@ namespace Grimorio.Interpretador.Idiomas
 			TipoErroSintaxe.CaractereInvalido => string.IsNullOrEmpty(s)
 				? "This line has a character the language doesn't recognize."
 				: $"The character '{s}' is not recognized by the language. Avoid accents and special symbols in names.",
-			TipoErroSintaxe.FaltaFecharBloco => "A block was not closed with '}'. Every '{' needs a matching '}'.",
-			TipoErroSintaxe.FaltaAbrirBloco => "Missing '{' to open the block at the end of this structure.",
-			TipoErroSintaxe.DoisPontosEmVezDeChave => "Blocks use braces: replace ':' with '{' and close the block with '}'.",
+			TipoErroSintaxe.UsouChaves => "Blocks don't use braces. Open the block with ':' at the end of the line and close it with 'end if', 'end while' or 'end function'.",
+			TipoErroSintaxe.FaltaDoisPontos => "Missing ':' at the end of this structure.",
+			TipoErroSintaxe.FaltaFim => "The block was not closed! Remember to write 'end if', 'end while' or 'end function'.",
+			TipoErroSintaxe.FimSobrando => "This 'end' is extra: there is no open block for it to close.",
+			TipoErroSintaxe.FimErrado => $"After 'end' the word '{s}' is missing. Did you mean 'end {s}' to close this block?",
 			TipoErroSintaxe.FaltaFecharParenteses => "Missing closing parenthesis ')'.",
 			TipoErroSintaxe.FaltaAbrirParenteses => "Missing opening parenthesis '('.",
 			TipoErroSintaxe.FaltaFecharColchete => "Missing ']' to close the list.",
-			TipoErroSintaxe.UsouChaves => "Blocks use ':' at the end of the line and an 'end' keyword to close, not braces.",
-			TipoErroSintaxe.FaltaDoisPontos => "Missing ':' at the end of this structure.",
-			TipoErroSintaxe.FaltaFim => "A block was not closed with its 'end' keyword.",
-			TipoErroSintaxe.FimSobrando => "This 'end' is extra: there is no open block for it to close.",
-			TipoErroSintaxe.FimErrado => $"After 'end' the word '{s}' is missing.",
-			TipoErroSintaxe.ChaveSobrando => "This '}' is extra: there is no open block for it to close.",
-			TipoErroSintaxe.BlocoVazio => "This block is empty. Put at least one command between '{' and '}' (comments don't count).",
 			TipoErroSintaxe.CodigoVazio => "There are no commands to run (comments are ignored).",
 			TipoErroSintaxe.CodigoTerminouCedo => "The code ended too early. Is some command incomplete?",
 			TipoErroSintaxe.TermoInesperado => string.IsNullOrEmpty(s)
