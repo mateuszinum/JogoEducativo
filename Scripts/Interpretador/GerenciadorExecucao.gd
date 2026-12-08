@@ -89,7 +89,7 @@ func executar_com_tick(alvo: Node, metodo: String, argumentos: Array, linha: int
 		_ultimo_uso_da_acao[metodo] = tempo_atual_msec + int(tempo_espera_pre * 1000)
 
 	if tempo_espera_pre > 0.0:
-		await get_tree().create_timer(tempo_espera_pre).timeout
+		await get_tree().create_timer(tempo_espera_pre, false).timeout
 
 	# A execução pode ter sido parada durante a espera: não age mais no jogo.
 	if not _execucao_ativa(id_execucao):
@@ -107,7 +107,7 @@ func executar_com_tick(alvo: Node, metodo: String, argumentos: Array, linha: int
 				_ultimo_uso_da_acao.erase(metodo)
 
 	if tempo_espera_pos > 0.0:
-		await get_tree().create_timer(tempo_espera_pos).timeout
+		await get_tree().create_timer(tempo_espera_pos, false).timeout
 
 	if id_execucao != -1 and is_instance_valid(interpretador_csharp):
 		interpretador_csharp.ConcluirAcao(id_execucao, sucesso)

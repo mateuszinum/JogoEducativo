@@ -267,6 +267,7 @@ func _on_slot_clicado(slot_id: int) -> void:
 			painel_slots.hide()
 			SaveManager.dados_em_cache = {}
 			ProgressoDB.produtos_desbloqueados.clear()
+			AchievementsManager.limpar()
 			ProgressoDB.progresso_alterado.emit()
 			SaveMaster.salvar_dado()
 			entrar_novo_jogo()
@@ -285,6 +286,7 @@ func _on_reset_confirmado() -> void:
 	painel_slots.hide()
 	SaveManager.dados_em_cache = {}
 	ProgressoDB.produtos_desbloqueados.clear()
+	AchievementsManager.limpar()
 	ProgressoDB.progresso_alterado.emit()
 	SaveMaster.salvar_dado()
 	entrar_novo_jogo()

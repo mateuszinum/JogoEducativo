@@ -145,6 +145,7 @@ func compilar_dados_salvamento() -> Dictionary:
 		"inventario": dados_inventario,
 		"recursos": dados_recursos,
 		"codigos": dados_codigo,
+		"conquistas": AchievementsManager.achievements_desbloqueados,
 	}
 	
 	return dados_completos
@@ -177,6 +178,7 @@ func carregar_slot():
 	
 	if not FileAccess.file_exists(caminho):
 		SaveManager.dados_em_cache = {}
+		AchievementsManager.limpar()
 		return
 		
 	var arquivo = FileAccess.open(caminho, FileAccess.READ)
@@ -201,3 +203,4 @@ func preenche_dados_in_game():
 	SaveManager.CarregarProdutos()
 	SaveManager.CarregarRecursos()
 	SaveManager.CarregarCodigo()
+	SaveManager.CarregarConquistas()

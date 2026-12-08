@@ -75,6 +75,7 @@ func _on_botao_menu_principal_pressed() -> void:
 	popup_confirmacao.show()
 
 func _on_botao_sim_pressed() -> void:
+	descongelarJogo()
 	get_tree().call_group("Terminal", "abortar_arena")
 	await get_tree().process_frame
 	get_tree().change_scene_to_file("res://Scenes/UI/main_menu.tscn")
@@ -93,10 +94,13 @@ func _on_configuracoes_hidden() -> void:
 #-------------------------------#
 # IMPLEMENTAÇÃO DO PAUSE EFETIVO
 
+# O menu roda com PROCESS_MODE_ALWAYS, o resto do jogo para junto com a árvore.
+# As esperas do GerenciadorExecucao também respeitam a pausa, então o interpretador
+# fica parado no tick atual e continua de onde parou ao despausar.
 func congelarJogo() -> void:
-	pass
+	get_tree().paused = true
 
 func descongelarJogo() -> void:
-	pass
+	get_tree().paused = false
 
 #-------------------------------#

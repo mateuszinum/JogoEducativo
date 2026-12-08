@@ -134,7 +134,7 @@ func mostrar_texto() -> void:
 				sfx_voz.pitch_scale = randf_range(pitch_min, pitch_max)
 				sfx_voz.play()
 			
-			await get_tree().create_timer(velocidade_texto).timeout
+			await get_tree().create_timer(velocidade_texto, false).timeout
 			
 	finalizar_escrita()
 

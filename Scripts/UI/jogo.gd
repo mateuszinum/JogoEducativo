@@ -254,7 +254,7 @@ func escrever_debug(texto: String, cor_personalizada: Color = Color.TRANSPARENT)
 		var mensagem_velha = container.get_child(0)
 		mensagem_velha.queue_free()
 		
-	await get_tree().create_timer(Constantes.TEMPO_ESCREVA).timeout
+	await get_tree().create_timer(Constantes.TEMPO_ESCREVA, false).timeout
 	
 	if is_instance_valid(nova_mensagem):
 		var tween_sumir = create_tween()

@@ -4,6 +4,8 @@ var player_musica_atual: AudioStreamPlayer
 var tween_musica: Tween
 
 func _ready() -> void:
+	# A música continua no menu de pausa, pra dar pra ajustar o volume ouvindo.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	Constantes.volume_alterado.connect(atualizar_buses)
 	
 	player_musica_atual = AudioStreamPlayer.new()

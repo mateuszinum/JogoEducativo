@@ -67,6 +67,9 @@ func CarregarRecursos():
 	
 	RecursosManager.aplicarListaRecursos(recursos)
 
+func CarregarConquistas():
+	AchievementsManager.carregar(GetConquistas())
+
 func CarregarCodigo():
 	var dados_codigo = GetCodigo()
 	var terminal = get_tree().get_first_node_in_group("Terminal")
@@ -105,6 +108,9 @@ func GetProdutos() -> Dictionary:
 
 func GetRecursos() -> Dictionary:
 	return dados_em_cache.get("recursos", {})
+
+func GetConquistas() -> Dictionary:
+	return dados_em_cache.get("conquistas", {})
 
 func GetCodigo() -> Dictionary:
 	return dados_em_cache.get("codigos", {})
