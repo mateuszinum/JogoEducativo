@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 script = ExtResource("1_fl467")
 texto = "Realiza o pagamento para adquirir o produto especificado, adicionando-o imediatamente ao inventário ativo (cinto ou mochila). A compra só é efetivada se houver recursos e espaço livres suficientes. O preenchimento dos espaços ocorre da esquerda para a direita no cinto (índices 0 e 1) e de baixo para cima na mochila.
 
-O parâmetro \"produto\" deve ser uma string com o nome do produto."
+O parâmetro \"produto\" é um Item: PocaoDeCura, PocaoDeVelocidade, PocaoDeForca, PocaoDeInvencibilidade ou PocaoDeAniquilacao (sem aspas)."
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ablw5"]
@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_fl467")
 tipo = 3
-texto = "comprar(\"PocaoDeCura\")"
+texto = "comprar(PocaoDeCura)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

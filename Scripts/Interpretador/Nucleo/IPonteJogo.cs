@@ -49,8 +49,6 @@ namespace Grimorio.Interpretador
 		void UsarItemMochila();
 		void Comprar(string item);
 		void VenderTudo();
-		void ColocarItemMochila(string item);
-		void ColocarItemCinto(string item, int indice);
 
 		// ATRIBUTOS DE INIMIGO
 		string ObterNomeInimigo(string inimigoId);

@@ -588,7 +588,7 @@ Vetor de Ataque ataques = [EsferaAzul, EsferaVermelha, Raio, Gelo, Fogo, Explosa
 Vetor de Arena arenas = [Campos, Floresta, Labirinto]
 Vetor de Inimigo inimigos = [Goblin, Esqueleto, SlimeDeFogo, SlimeDeGelo, Lobisomem, Orc, Fantasma, Vampiro]
 Vetor de string recursos = [Moeda, Osso, Couro, Magma, Cristal, Plasma, Sangue, Safira, Esmeralda, Diamante]
-Vetor de string itens = [PocaoDeVida]
+Vetor de Item itens = [PocaoDeCura]
 Vetor de int vazioInicial = []
 Vetor de int comNulo = [1, Nulo, 3]
 Vetor de int calculados = [1 + 1, somar(2, 2), numeros[0] * 2]
@@ -604,7 +604,7 @@ checar("vetor de Ataque", ataques[7] == Alho)
 checar("vetor de Arena", arenas[2] == Labirinto)
 checar("vetor de Inimigo", inimigos[1] == Esqueleto)
 checar("recursos", tamanho(recursos) == 10)
-checar("itens", itens[0] == PocaoDeVida)
+checar("itens", itens[0] == PocaoDeCura)
 checar("tamanho de vetor vazio", tamanho(vazioInicial) == 0)
 checar("Nulo como item", comNulo[1] == Nulo)
 checar("itens com expressoes", calculados[0] == 2 e calculados[1] == 4 e calculados[2] == 20)

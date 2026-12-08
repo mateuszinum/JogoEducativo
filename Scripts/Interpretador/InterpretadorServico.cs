@@ -58,7 +58,6 @@ public partial class InterpretadorServico : Node, IPonteJogo
 	{
 		"mover", "atacar", "escapar", "arena", "escreva",
 		"usar_item_cinto", "usar_item_mochila", "comprar", "venderTudo",
-		"colocar_item_mochila", "colocar_item_cinto",
 		"inimigoMaisProximo", "inimigoExiste", "podeMover", "getTempo", "getVidaAtual", "escanearArea",
 		"posicaoX", "posicaoY", "tesouroX", "tesouroY",
 		"nomeInimigo", "obterVidaInimigo", "obterPosicaoXInimigo", "obterPosicaoYInimigo",
@@ -306,8 +305,6 @@ public partial class InterpretadorServico : Node, IPonteJogo
 	public void UsarItemMochila() => ExecutarAcaoComTick("usar_item_mochila", new());
 	public void Comprar(string item) => ExecutarAcaoComTick("comprar", new() { item });
 	public void VenderTudo() => ExecutarAcaoComTick("venderTudo", new());
-	public void ColocarItemMochila(string item) => ExecutarAcaoComTick("colocar_item_mochila", new() { item });
-	public void ColocarItemCinto(string item, int indice) => ExecutarAcaoComTick("colocar_item_cinto", new() { item, indice });
 
 	// SENSORES (também passam pelo tick, com cooldown mínimo, para manter a ordem com as ações)
 	public string InimigoMaisProximo() => ExecutarAcaoComTick("inimigoMaisProximo", new()).AsString();

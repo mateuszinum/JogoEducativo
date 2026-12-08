@@ -109,8 +109,9 @@ namespace Grimorio.Interpretador.Idiomas
 		public void UsarItemMochila() => _ponte.UsarItemMochila();
 		public void Comprar(string item) => _ponte.Comprar(item);
 		public void VenderTudo() => _ponte.VenderTudo();
-		public void ColocarItemMochila(string item) => _ponte.ColocarItemMochila(item);
-		public void ColocarItemCinto(string item, int idx) => _ponte.ColocarItemCinto(item, idx);
+		// Ainda declarados em IAcoesDoJogo, mas a linguagem não tem mais esses comandos: comprar já guarda o item.
+		public void ColocarItemMochila(string item) { }
+		public void ColocarItemCinto(string item, int idx) { }
 
 		public string ObterNomeInimigo(string inimigoId) => _ponte.ObterNomeInimigo(inimigoId);
 		public int ObterPosicaoXInimigo(string inimigoId) => _ponte.ObterPosicaoXInimigo(inimigoId);
