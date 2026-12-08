@@ -455,6 +455,7 @@ class Produtos:
 		if not tem_espaco:
 			if Constantes.DEBUG: 
 				print("Este compartimento está cheio!")
+			_disparar_erro_botao_loja(produto_data)
 			return false
 		
 		var compra_aprovada = Inventario.tentar_comprar_via_botao(produto_data)
@@ -464,8 +465,9 @@ class Produtos:
 				print("Compra de " + item + " efetuada com sucesso!")
 			return true
 		else:
-			if Constantes.DEBUG: 
+			if Constantes.DEBUG and produto_data.custo_item_simples != null: 
 				print("Compra não efetuada, te falta o seguinte recurso: " + str(produto_data.custo_quantidade_simples) + " " + produto_data.custo_item_simples.nome)
+			_disparar_erro_botao_loja(produto_data)
 			return false
 	
 	static func usar_item_mochila():
@@ -502,6 +504,7 @@ class Produtos:
 			
 			if produto_usado != null:
 				Inventario.itens_cinto[index] = null
+				Inventario.inventario_atualizado.emit()
 				Inventario.inventario_comprados_atualizado.emit()
 
 				var tree = Engine.get_main_loop()
@@ -518,6 +521,13 @@ class Produtos:
 	
 	static func vender_tudo():
 		Inventario.vender_tudo()
+		
+	static func _disparar_erro_botao_loja(produto_data: ProdutoLoja) -> void:
+			var tree = Engine.get_main_loop()
+			for botao in tree.get_nodes_in_group("BotoesProduto"):
+				if is_instance_valid(botao) and botao.is_visible_in_tree() and botao.produto == produto_data:
+					if botao.has_method("disparar_erro"):
+						botao.disparar_erro()
 
 class Outros:
 	static func debug_escreva(texto: String, cor_personalizada: Color = Color.TRANSPARENT):

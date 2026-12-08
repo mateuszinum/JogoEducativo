@@ -101,6 +101,8 @@ func _ready() -> void:
 	add_child(sfx_player_secundario)
 	if visual_animado: visual_animado.pivot_offset = visual_animado.size / 2.0 
 	if produto:
+		if modo_operacao == 0:
+			add_to_group("BotoesProduto")
 		ProgressoDB.progresso_alterado.connect(_on_progresso_alterado)
 		preparar_bolinhas()
 		_on_progresso_alterado()

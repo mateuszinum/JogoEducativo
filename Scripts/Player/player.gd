@@ -292,7 +292,7 @@ func consumir_pocao(pocao_usada : Resource) -> void:
 			
 			cor_ui = Color.GOLD
 			
-		"PocaoDeInvencibilidade":
+		"PocaoDeAniquilacao":
 			var inimigos = get_tree().get_nodes_in_group("Enemy")
 			for inimigo in inimigos:
 				if is_instance_valid(inimigo):
