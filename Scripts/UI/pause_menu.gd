@@ -66,7 +66,7 @@ func _on_botao_config_pressed() -> void:
 	if botoes_pause:
 		botoes_pause.hide()
 	fundo_normal.hide()
-	tela_config.abrir()
+	tela_config.abrir(false, true)
 	
 func _on_botao_menu_principal_pressed() -> void:
 	if botoes_pause:

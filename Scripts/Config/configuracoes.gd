@@ -10,16 +10,19 @@ extends Control
 @onready var check_shake = %CheckShake
 @onready var check_grafico = %CheckGrafico
 
+@onready var opcao_idioma = %OpcaoIdioma
+
 var cache_master : float
 var cache_musica : float
 var cache_sfx : float
 var cache_ui : float
 var cache_fullscreen : bool
+var cache_idioma : int
 
 func _ready() -> void:
 	_sincronizar_ui_com_constantes()
 
-func abrir(blur: bool = false) -> void:
+func abrir(blur: bool = false, travar_idioma: bool = false) -> void:
 	if not is_node_ready():
 		await ready
 	# 1. Tira a "foto" dos valores exatos ANTES do jogador ver a tela
@@ -28,10 +31,14 @@ func abrir(blur: bool = false) -> void:
 	cache_sfx = Constantes.VOLUME_SFX
 	cache_ui = Constantes.VOLUME_UI
 	cache_fullscreen = Constantes.TELA_CHEIA
-	
+	cache_idioma = Constantes.IDIOMA
+
 	# 2. Força a interface a ir para a posição correta da foto
 	_sincronizar_ui_com_constantes()
-	
+	# Dentro de um jogo salvo o idioma não pode ser trocado
+	opcao_idioma.disabled = travar_idioma
+	opcao_idioma.tooltip_text = "CONFIG_IDIOMA_TRAVADO" if travar_idioma else ""
+
 	# 3. Finalmente, mostra a tela pro jogador
 	if blur:
 		blur_rect.show()
@@ -53,7 +60,9 @@ func _sincronizar_ui_com_constantes() -> void:
 		check_shake.button_pressed = Constantes.USAR_SHAKE
 	if check_grafico:
 		check_grafico.button_pressed = Constantes.GRÁFICO_HIGH
-	
+	if opcao_idioma:
+		opcao_idioma.selected = Constantes.IDIOMA
+
 
 # -------------------------------------------------- #
 # SINAIS DA TELA (Checkbox e OptionButton)
@@ -66,7 +75,10 @@ func _on_check_shake_toggled(toggled_on: bool) -> void:
 
 func _on_check_grafico_toggled(toggled_on: bool) -> void:
 	Constantes.GRÁFICO_HIGH = toggled_on
-	
+
+func _on_opcao_idioma_item_selected(index: int) -> void:
+	Constantes.IDIOMA = index
+
 # -------------------------------------------------- #
 # SINAIS DOS BOTÕES FINAIS (Save / Cancel)
 # -------------------------------------------------- #
@@ -83,7 +95,8 @@ func _on_botao_cancel_pressed() -> void:
 	Constantes.VOLUME_UI = cache_ui
 	Constantes.VOLUME_MASTER = cache_master
 	Constantes.TELA_CHEIA = cache_fullscreen
-	
+	Constantes.IDIOMA = cache_idioma
+
 	# 2. Força as barrinhas visuais a voltarem pro lugar antes da tela sumir
 	_sincronizar_ui_com_constantes()
 	
@@ -104,7 +117,8 @@ func _on_botao_deletar_pressed() -> void:
 	Constantes.TELA_CHEIA = true
 	Constantes.USAR_SHAKE = true
 	Constantes.GRÁFICO_HIGH = true
-	
+	Constantes.IDIOMA = Constantes.idioma_do_sistema()
+
 	# 2. Faz a UI se atualizar (os sliders vão pular pro meio e o checkbox vai marcar)
 	_sincronizar_ui_com_constantes()
 	

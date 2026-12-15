@@ -116,9 +116,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -115.0
-offset_top = -143.0
+offset_top = -176.0
 offset_right = 115.0
-offset_bottom = 143.0
+offset_bottom = 176.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -130,9 +130,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -115.0
-offset_top = -144.0
+offset_top = -177.0
 offset_right = 115.0
-offset_bottom = 144.0
+offset_bottom = 177.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p80rm")
@@ -145,9 +145,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -115.0
-offset_top = -144.0
+offset_top = -177.0
 offset_right = 115.0
-offset_bottom = 144.0
+offset_bottom = 177.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 8
@@ -181,12 +181,9 @@ layout_mode = 2
 
 [node name="TituloMaster" type="Label" parent="Control/Conteúdo/VBoxPrincipal/VolumeMaster" unique_id=1893200751]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_p80rm")
 text = "CONFIG_VOLUME_GERAL"
-
-[node name="Control" type="Control" parent="Control/Conteúdo/VBoxPrincipal/VolumeMaster" unique_id=1199643363]
-custom_minimum_size = Vector2(15, 0)
-layout_mode = 2
 
 [node name="SliderMaster" type="HSlider" parent="Control/Conteúdo/VBoxPrincipal/VolumeMaster" unique_id=632574551]
 unique_name_in_owner = true
@@ -206,12 +203,9 @@ layout_mode = 2
 
 [node name="TituloMusica" type="Label" parent="Control/Conteúdo/VBoxPrincipal/VolumeMusica" unique_id=1721290087]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_p80rm")
 text = "CONFIG_VOLUME_MUSICA"
-
-[node name="Control" type="Control" parent="Control/Conteúdo/VBoxPrincipal/VolumeMusica" unique_id=2079861309]
-custom_minimum_size = Vector2(2, 0)
-layout_mode = 2
 
 [node name="SliderMusica" type="HSlider" parent="Control/Conteúdo/VBoxPrincipal/VolumeMusica" unique_id=686575296]
 unique_name_in_owner = true
@@ -231,12 +225,9 @@ layout_mode = 2
 
 [node name="TituloSFX" type="Label" parent="Control/Conteúdo/VBoxPrincipal/VolumeSFX" unique_id=858323326]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_p80rm")
 text = "CONFIG_VOLUME_SFX"
-
-[node name="Control" type="Control" parent="Control/Conteúdo/VBoxPrincipal/VolumeSFX" unique_id=1987373143]
-custom_minimum_size = Vector2(23, 0)
-layout_mode = 2
 
 [node name="SliderSFX" type="HSlider" parent="Control/Conteúdo/VBoxPrincipal/VolumeSFX" unique_id=1531868073]
 unique_name_in_owner = true
@@ -256,12 +247,9 @@ layout_mode = 2
 
 [node name="TituloUI" type="Label" parent="Control/Conteúdo/VBoxPrincipal/VolumeUI" unique_id=977458564]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_p80rm")
 text = "CONFIG_VOLUME_UI"
-
-[node name="Control" type="Control" parent="Control/Conteúdo/VBoxPrincipal/VolumeUI" unique_id=2059294021]
-custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
 
 [node name="SliderUI" type="HSlider" parent="Control/Conteúdo/VBoxPrincipal/VolumeUI" unique_id=256299482]
 unique_name_in_owner = true
@@ -305,6 +293,29 @@ visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_p80rm")
 text = "CONFIG_GRAFICOS_BONITOS"
+
+[node name="Separador4" type="Control" parent="Control/Conteúdo/VBoxPrincipal"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="IDIOMA" type="Label" parent="Control/Conteúdo/VBoxPrincipal"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p80rm")
+text = "CONFIG_IDIOMA_TITULO"
+label_settings = SubResource("LabelSettings_3h55h")
+horizontal_alignment = 1
+
+[node name="OpcaoIdioma" type="OptionButton" parent="Control/Conteúdo/VBoxPrincipal"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p80rm")
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "Português"
+popup/item_0/id = 0
+popup/item_1/text = "English"
+popup/item_1/id = 1
 
 [node name="Separador3" type="Control" parent="Control/Conteúdo/VBoxPrincipal" unique_id=964770607]
 custom_minimum_size = Vector2(0, 10)
@@ -368,5 +379,6 @@ volume_clique_db = -5.0
 [connection signal="toggled" from="Control/Conteúdo/VBoxPrincipal/CheckFullscreen" to="." method="_on_check_fullscreen_toggled"]
 [connection signal="toggled" from="Control/Conteúdo/VBoxPrincipal/CheckShake" to="." method="_on_check_shake_toggled"]
 [connection signal="toggled" from="Control/Conteúdo/VBoxPrincipal/CheckGrafico" to="." method="_on_check_grafico_toggled"]
+[connection signal="item_selected" from="Control/Conteúdo/VBoxPrincipal/OpcaoIdioma" to="." method="_on_opcao_idioma_item_selected"]
 [connection signal="pressed" from="Control/Conteúdo/VBoxPrincipal/HBoxBotoesFinais/BotaoCancel" to="." method="_on_botao_cancel_pressed"]
 [connection signal="pressed" from="Control/Conteúdo/VBoxPrincipal/HBoxBotoesFinais/BotaoSave" to="." method="_on_botao_save_pressed"]

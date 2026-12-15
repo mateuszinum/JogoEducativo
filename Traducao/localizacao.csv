@@ -101,6 +101,8 @@ CONFIG_TREMOR_TELA,Shake na tela,Shake on screen
 CONFIG_GRAFICOS_BONITOS,Gráficos Bonitos,Beautiful Graphics
 CONFIG_CANCELAR,Cancelar,Cancel
 CONFIG_APLICAR,Aplicar,Apply 
+CONFIG_IDIOMA_TITULO,IDIOMA,LANGUAGE
+CONFIG_IDIOMA_TRAVADO,Não é possível trocar o idioma de um jogo salvo,The language of a saved game cannot be changed
 HUD_MOCHILA_TITULO,MOCHILA,BACKPACK
 HUD_BOTAO_TROCAR,TROCAR,SWITCH
 HUD_CINTO_TITULO,CINTO,BELT
