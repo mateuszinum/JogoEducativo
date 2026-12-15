@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_wxfft"]
 script = ExtResource("2_xyj8l")
-textos = Array[String](["Preciso falar com o Mago Velho..."])
+textos = Array[String](["CUTSCENE_DEPOIS_TUTORIAL_01"])
 metadata/_custom_type_script = "uid://cgh54v6gpqw6k"
 
 [resource]
