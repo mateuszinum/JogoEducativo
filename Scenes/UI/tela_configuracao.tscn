@@ -73,6 +73,58 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 shadow_offset = Vector2(0, 3.4)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_idioma_campo"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.6431373)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_idioma_lista"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.6431373)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_idioma_foco"]
+
+[sub_resource type="Theme" id="Theme_idioma"]
+default_font = ExtResource("2_p80rm")
+default_font_size = 16
+OptionButton/colors/font_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_disabled_color = Color(1, 1, 1, 0.5)
+OptionButton/colors/font_focus_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_hover_color = Color(0, 0, 0, 1)
+OptionButton/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+OptionButton/colors/font_pressed_color = Color(0, 0, 0, 1)
+OptionButton/constants/modulate_arrow = 1
+OptionButton/styles/disabled = SubResource("StyleBoxFlat_idioma_campo")
+OptionButton/styles/focus = SubResource("StyleBoxEmpty_idioma_foco")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_fwdbk")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_idioma_campo")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_frmwe")
+PopupMenu/colors/font_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_hover_color = Color(0, 0, 0, 1)
+PopupMenu/constants/v_separation = 8
+PopupMenu/font_sizes/font_size = 16
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_fwdbk")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_idioma_lista")
+
 [node name="TelaConfiguracoes" type="Control" unique_id=1795307881]
 layout_mode = 3
 anchors_preset = 8
@@ -308,7 +360,7 @@ horizontal_alignment = 1
 [node name="OpcaoIdioma" type="OptionButton" parent="Control/Conteúdo/VBoxPrincipal"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_p80rm")
+theme = SubResource("Theme_idioma")
 alignment = 1
 selected = 0
 item_count = 2

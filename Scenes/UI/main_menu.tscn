@@ -173,9 +173,46 @@ shadow_offset = Vector2(0, 3.4)
 font = ExtResource("7_wqme5")
 font_size = 24
 
-[sub_resource type="Theme" id="Theme_tr32r"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aviso_normal"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0.8, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aviso_hover"]
+bg_color = Color(0.3, 0.3, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aviso_foco"]
+
+[sub_resource type="Theme" id="Theme_aviso"]
 default_font = ExtResource("7_wqme5")
-default_font_size = 16
+default_font_size = 24
+AcceptDialog/constants/buttons_min_height = 48
+AcceptDialog/constants/buttons_min_width = 180
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_aviso_foco")
+Button/styles/hover = SubResource("StyleBoxFlat_aviso_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_aviso_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_aviso_hover")
+Window/font_sizes/title_font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_3h8o7"]
 font = ExtResource("7_wqme5")
@@ -518,9 +555,9 @@ grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="ConteudoMenuPrincipal/TelaSlots" unique_id=866672273]
 layout_mode = 0
-offset_left = 400.0
+offset_left = 382.0
 offset_top = 182.0
-offset_right = 916.0
+offset_right = 898.0
 offset_bottom = 451.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_tr32r")
 
@@ -531,9 +568,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 348.0
+offset_left = 330.0
 offset_top = 167.0
-offset_right = 929.0
+offset_right = 911.0
 offset_bottom = 431.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -636,9 +673,9 @@ volume_clique_db = -5.0
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 0
-offset_left = 874.285
+offset_left = 856.285
 offset_top = 192.59
-offset_right = 898.285
+offset_right = 880.285
 offset_bottom = 216.59
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -681,9 +718,24 @@ unique_name_in_owner = true
 oversampling_override = 1.0
 title = "MENU_RESET_CONFIRMAR_TITULO"
 position = Vector2i(0, 36)
-theme = SubResource("Theme_tr32r")
+size = Vector2i(600, 180)
+min_size = Vector2i(600, 180)
+theme = SubResource("Theme_aviso")
 ok_button_text = "MENU_RESET_CONFIRMAR_SIM"
 cancel_button_text = "MENU_RESET_CONFIRMAR_NAO"
+dialog_autowrap = true
+
+[node name="AvisoIdioma" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "MENU_IDIOMA_AVISO_TITULO"
+position = Vector2i(0, 36)
+size = Vector2i(600, 180)
+min_size = Vector2i(600, 180)
+theme = SubResource("Theme_aviso")
+ok_button_text = "MENU_IDIOMA_AVISO_CONTINUAR"
+cancel_button_text = "CONFIG_CANCELAR"
+dialog_autowrap = true
 
 [node name="TelaCreditos" type="Control" parent="." unique_id=2010705035]
 unique_name_in_owner = true

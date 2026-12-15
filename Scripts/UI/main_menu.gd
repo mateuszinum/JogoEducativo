@@ -17,6 +17,7 @@ extends Control
 @onready var sistema_cutscene = %SistemaCutscene
 @onready var imagem_bg = %ImagemBG
 @onready var confirmacao_reset_btn = %ConfirmacaoReset
+@onready var aviso_idioma = %AvisoIdioma
 @onready var tela_config = %TelaConfiguracoes
 
 @export_group("Áudio")
@@ -53,6 +54,7 @@ func _ready() -> void:
 		botao_carregar.show()
 	
 	confirmacao_reset_btn.confirmed.connect(_on_reset_confirmado)
+	aviso_idioma.confirmed.connect(_on_idioma_confirmado)
 	btn_slot1.pressed.connect(_on_slot_clicado.bind(1))
 	btn_slot2.pressed.connect(_on_slot_clicado.bind(2))
 	btn_slot3.pressed.connect(_on_slot_clicado.bind(3))
@@ -269,10 +271,27 @@ func _on_slot_clicado(slot_id: int) -> void:
 			entrar_novo_jogo()
 			
 	elif modo_slot == "carregar":
-		painel_slots.hide()
-		SaveMaster.carregar_slot()
-		SaveManager.CarregarProdutos()
-		entrar_novo_jogo()
+		if SaveMaster.ler_idioma_slot() == Constantes.IDIOMA:
+			carregar_save()
+		else:
+			confirmacao_idioma()
+
+func carregar_save() -> void:
+	painel_slots.hide()
+	SaveMaster.carregar_slot()
+	SaveManager.CarregarProdutos()
+	entrar_novo_jogo()
+
+func confirmacao_idioma() -> void:
+	var save_em_pt = SaveMaster.ler_idioma_slot() == Constantes.IDIOMA_PT
+	aviso_idioma.dialog_text = "MENU_IDIOMA_AVISO_SAVE_PT" if save_em_pt else "MENU_IDIOMA_AVISO_SAVE_EN"
+	aviso_idioma.popup_centered()
+
+func _on_idioma_confirmado() -> void:
+	# Aplica antes de entrar: entrar_novo_jogo() regrava o save com o idioma ativo
+	Constantes.IDIOMA = SaveMaster.ler_idioma_slot()
+	SaveMaster.salvar_dado_config()
+	carregar_save()
 
 func confirmacao_reset() -> void:
 	confirmacao_reset_btn.dialog_text = tr("MENU_SLOT_RESET_CONFIRMAR_PREFIXO") + str(SaveManager.slot_save_atual) + tr("MENU_SLOT_RESET_CONFIRMAR_SUFIXO")

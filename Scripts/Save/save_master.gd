@@ -145,6 +145,7 @@ func compilar_dados_salvamento() -> Dictionary:
 		"inventario": dados_inventario,
 		"recursos": dados_recursos,
 		"codigos": dados_codigo,
+		"idioma": Constantes.IDIOMA,
 	}
 	
 	return dados_completos
@@ -173,6 +174,26 @@ func carregar_config():
 	else:
 		if Constantes.DEBUG: print("Erro de formatação no JSON do config: ", json.get_error_message())
 		Constantes.IDIOMA = Constantes.idioma_do_sistema()
+
+
+func ler_idioma_slot() -> int:
+	var caminho = obter_caminho_slot()
+
+	if not FileAccess.file_exists(caminho):
+		return Constantes.IDIOMA
+
+	var arquivo = FileAccess.open(caminho, FileAccess.READ)
+	var json_string = arquivo.get_as_text()
+	arquivo.close()
+
+	var json = JSON.new()
+	var erro = json.parse(json_string)
+
+	if erro:
+		return Constantes.IDIOMA
+
+	# Saves antigos não têm a chave: até então o jogo só existia em português
+	return int(json.data.get("idioma", Constantes.IDIOMA_PT))
 
 
 func carregar_slot():

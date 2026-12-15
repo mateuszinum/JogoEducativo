@@ -200,7 +200,7 @@ MENU_SLOT_SUBSTITUIR_PREFIXO,Substituir Slot ,Switch Slot
 MENU_SLOT_NOVOJOGO_PREFIXO,Novo Jogo ,New Game
 MENU_SLOT_RESET_CONFIRMAR_PREFIXO,Já existe um save no Slot ,There is already a save in the selected Slot 
 MENU_SLOT_RESET_CONFIRMAR_SUFIXO,".
- Deseja apagá-lo e começar um novo jogo do zero?", Would you like to delete it and start a new game from scratch?
+Deseja apagá-lo e começar um novo jogo do zero?",. Would you like to delete it and start a new game from scratch?
 TERMINAL_RODAR,RODAR CÓDIGO,RUN CODE
 TERMINAL_PARAR,PARAR CÓDIGO,STOP CODE
 TERMINAL_PARAR_E_ESCAPAR,PARAR E ESCAPAR,RUN AND ESCAPE
@@ -452,6 +452,10 @@ PRODUTO_BRUXA_VIDA_MAXIMA_BASE_UPGRADE,+4 Vida Máxima,+4 Max Health
 MENU_RESET_CONFIRMAR_TITULO,Atenção,Attention
 MENU_RESET_CONFIRMAR_SIM,Sim,Yes
 MENU_RESET_CONFIRMAR_NAO,Não,No
+MENU_IDIOMA_AVISO_TITULO,Idioma do salvamento,Save language
+MENU_IDIOMA_AVISO_CONTINUAR,Continuar,Continue
+MENU_IDIOMA_AVISO_SAVE_PT,"Esse salvamento está em Português. Ao entrar, a configuração do idioma Português será aplicada no jogo.","This save is in Portuguese. When you enter it, the game language will be set to Portuguese."
+MENU_IDIOMA_AVISO_SAVE_EN,"Esse salvamento está em Inglês. Ao entrar, a configuração do idioma Inglês será aplicada no jogo.","This save is in English. When you enter it, the game language will be set to English."
 Informação Geral,Informação Geral,General Information
 Conceitos de Programação,Conceitos de Programação,Programming Concepts
 Acessando Atributos de Inimigos,Acessando Atributos de Inimigos,Accessing Enemy Attributes
