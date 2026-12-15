@@ -26,6 +26,8 @@ Utilidades,Utilidades,Utilities
 Variáveis,Variáveis,Variables
 enquanto,enquanto,while
 se,se,if
+Enquanto,"Enquanto","While"
+Se,"Se","If"
 aleatorio,aleatorio,random
 arena,arena,arena
 atacar,atacar,attack
@@ -212,6 +214,19 @@ TERMINAL_SLOT_CODIGO_B,Código B,Code B
 TERMINAL_SLOT_CODIGO_C,Código C,Code C
 TERMINAL_SLOT_CODIGO_D,Código D,Code D
 TERMINAL_SLOT_CODIGO_E,Código E,Code E
+TERMINAL_ERRO_JA_EM_ARENA,"Você já está em uma arena!
+Use a interface para escapar primeiro.","You are already in an arena!
+Use the interface to escape first."
+TERMINAL_ERRO_ARENA_NAO_ENCONTRADA_PREFIXO,"A arena '","Arena '"
+TERMINAL_ERRO_ARENA_NAO_ENCONTRADA_SUFIXO,"' não foi encontrada no banco de dados.","' was not found in the database."
+TERMINAL_ERRO_ATAQUE_NAO_ENCONTRADO_PREFIXO,"O ataque '","Attack '"
+TERMINAL_ERRO_ATAQUE_NAO_ENCONTRADO_SUFIXO,"' não foi encontrado no grimório.","' was not found in the grimoire."
+TERMINAL_ERRO_ITEM_NAO_CATALOGADO_PREFIXO,"O item '","Item '"
+TERMINAL_ERRO_ITEM_NAO_CATALOGADO_SUFIXO,"' não foi catalogado.","' has not been cataloged."
+TERMINAL_ACESSO_NEGADO_PREFIXO,"Acesso Negado!
+Desbloqueie o conhecimento '","Access Denied!
+Unlock the '"
+TERMINAL_ACESSO_NEGADO_SUFIXO,"' na Árvore de Habilidades para usar o comando: ","' knowledge in the Skill Tree to use the command: "
 MENU_DEBUG_CODIGO_PRONTO,Código pronto,Code ready
 MENU_DEBUG_GANHAR_RECURSOS,Ganhar recursos,Acquire resources
 MENU_DEBUG_ATRIBUTOS_MAXIMOS,Atributos máximos,Max atributes
@@ -245,24 +260,24 @@ DIALOGO_TUTORIAL_SECAO_CODIGO,"Essa é a seção de código, aqui é onde você 
 DIALOGO_TUTORIAL_EXPLICACAO_SEQUENCIA,"O livro realiza em sequência todas instruções escritas nele. Quando você estiver certo do seu algoritmo, rode o código!","The book executes in sequence all the instructions written in it. When you are confident in your algorithm, run the code!"
 DIALOGO_TUTORIAL_DUVIDA_SAIR_DE_CASA,"Preciso sair de casa, vou usar minha magia de movimento. ","I need to leave the house, I will use my movement magic."
 DIALOGO_TUTORIAL_DUVIDA_EXPLICACAO_MOVER,"Para andar, basta eu escrever em sequência vários ""mover(Cima)"", ""mover(Baixo)"", ""mover(Direita)"" ou ""mover(Esquerda)"". Fazendo isso, eu consigo andar para Cima, Baixo, Direita ou Esquerda (respectivamente)!","To walk, I simply write a sequence of 'move(Up)', 'move(Down)', 'move(Right)', or 'move(Left)'. This way, I can move Up, Down, Right, or Left accordingly."
-CUTSCENE_INICIAL_01,"Há muito tempo, a magia corria livre neste mundo.",TRADUZIR
-CUTSCENE_INICIAL_02,"Ela era moldada pelas mãos dos Feiticeiros Anciões, aqueles que dominavam a magia com maestria.",TRADUZIR
-CUTSCENE_INICIAL_03,"No entanto… De forma misteriosa, eles desapareceram, deixando para trás apenas o ápice de sua criação: Grimórios!",TRADUZIR
-CUTSCENE_INICIAL_04,"Conhecidos nas escolas de magia, grimórios têm regras simples de utilização.",TRADUZIR
-CUTSCENE_INICIAL_05,"Cada grimório é limitado a magias de um elemento apenas, e para usá-los, é necessário proferir os nomes dos feitiços.",TRADUZIR
-CUTSCENE_INICIAL_06,"Porém, boatos corriam sobre algo maior…",TRADUZIR
-CUTSCENE_INICIAL_07,"As lendas tinham ele como o “Omni-Grimório”!",TRADUZIR
-CUTSCENE_INICIAL_08,"Um livro abençoado com magias de todos elementos, mas amaldiçoado com a condição de que elas deveriam ser escritas ao invés de pronunciadas.",TRADUZIR
-CUTSCENE_INICIAL_09,"Este, estava escondido nas profundezas das ruínas que ninguém ousava entrar.",TRADUZIR
-CUTSCENE_INICIAL_10,"Até que você toma coragem para encontrá-lo…",TRADUZIR
-CUTSCENE_INICIAL_11,"“Não acredito que o Omni-Grimório estava realmente lá esse tempo todo!”",TRADUZIR
-CUTSCENE_INICIAL_12,"""Agora é hora de voltar para casa.""",TRADUZIR
-CUTSCENE_INICIAL_13,"No caminho de volta, você mantém o grimório fechado, ansioso para chegar em casa e ver o conteúdo dele.",TRADUZIR
-CUTSCENE_INICIAL_14,"Chegando lá, você o posiciona em sua mesa, abre ele e uma coisa estranha acontece...",TRADUZIR
-CUTSCENE_INICIAL_15,"Você não consegue mais se mover! É como se o grimório tivesse assumido o controle de todas as suas ações!",TRADUZIR
-CUTSCENE_INICIAL_16,"Felizmente, você se lembra de um feitiço de movimento que te ensinaram. Use ele para sair da casa!",TRADUZIR
-CUTSCENE_DEPOIS_TUTORIAL_01,"Preciso falar com o Mago Velho...",TRADUZIR
-CUTSCENE_GENERICA_01,"Essa é uma cutscene muito legal!",TRADUZIR
+CUTSCENE_INICIAL_01,"Há muito tempo, a magia corria livre neste mundo.","A long time ago, magic flowed freely through this world."
+CUTSCENE_INICIAL_02,"Ela era moldada pelas mãos dos Feiticeiros Anciões, aqueles que dominavam a magia com maestria.","It was shaped by the hands of the Elder Sorcerers, those who had mastered the arcane arts."
+CUTSCENE_INICIAL_03,"No entanto… De forma misteriosa, eles desapareceram, deixando para trás apenas o ápice de sua criação: Grimórios!","However… They mysteriously vanished, leaving behind only the pinnacle of their creation: Grimoires!"
+CUTSCENE_INICIAL_04,"Conhecidos nas escolas de magia, grimórios têm regras simples de utilização.","Well-known in magic schools, grimoires have simple rules for use."
+CUTSCENE_INICIAL_05,"Cada grimório é limitado a magias de um elemento apenas, e para usá-los, é necessário proferir os nomes dos feitiços.","Each grimoire is bound to a single element, and to cast from it, you must speak the spells' names aloud."
+CUTSCENE_INICIAL_06,"Porém, boatos corriam sobre algo maior…","Yet, rumors whispered of something far greater…"
+CUTSCENE_INICIAL_07,"As lendas tinham ele como o “Omni-Grimório”!","Legends spoke of the “Omni-Grimoire”!"
+CUTSCENE_INICIAL_08,"Um livro abençoado com magias de todos elementos, mas amaldiçoado com a condição de que elas deveriam ser escritas ao invés de pronunciadas.","A tome blessed with magic from every element, yet cursed with the condition that its spells had to be written rather than spoken."
+CUTSCENE_INICIAL_09,"Este, estava escondido nas profundezas das ruínas que ninguém ousava entrar.","It lay hidden deep within ruins no one dared to enter."
+CUTSCENE_INICIAL_10,"Até que você toma coragem para encontrá-lo…","Until you gathered the courage to find it…"
+CUTSCENE_INICIAL_11,"“Não acredito que o Omni-Grimório estava realmente lá esse tempo todo!”","“I can’t believe the Omni-Grimoire was actually down there this whole time!”"
+CUTSCENE_INICIAL_12,"""Agora é hora de voltar para casa.""","""Now it's time to head back home."""
+CUTSCENE_INICIAL_13,"No caminho de volta, você mantém o grimório fechado, ansioso para chegar em casa e ver o conteúdo dele.","On the way back, you keep the grimoire shut, eager to get home and see what's inside."
+CUTSCENE_INICIAL_14,"Chegando lá, você o posiciona em sua mesa, abre ele e uma coisa estranha acontece...","Once there, you set it on your desk, open it up, and something strange happens..."
+CUTSCENE_INICIAL_15,"Você não consegue mais se mover! É como se o grimório tivesse assumido o controle de todas as suas ações!","You can't move anymore! It's as if the grimoire has taken complete control of your actions!"
+CUTSCENE_INICIAL_16,"Felizmente, você se lembra de um feitiço de movimento que te ensinaram. Use ele para sair da casa!","Luckily, you remember a movement spell you were taught. Use it to get out of the house!"
+CUTSCENE_DEPOIS_TUTORIAL_01,"Preciso falar com o Mago Velho...","I need to talk to the Old Wizard..."
+CUTSCENE_GENERICA_01,"Essa é uma cutscene muito legal!","Now that is a pretty cool cutscene!"
 PRODUTO_COMERCIANTE_CURA_NOME,PocaoDeCura,CurePotion
 PRODUTO_COMERCIANTE_CURA_DESC,Uma poção da boa,A good potion
 PRODUTO_COMERCIANTE_DANO_NOME,PocaoDeDano,PowerPotion
@@ -273,7 +288,17 @@ PRODUTO_COMERCIANTE_VELOCIDADE_NOME,PocaoDeVelocidade,SpeedPotion
 PRODUTO_COMERCIANTE_VELOCIDADE_DESC,Dá le pau nesse carrinho marcos!!!! (aumenta sua velocidade de movimento e tiro no geral),increases your overall movement and firing speed
 PRODUTO_COMERCIANTE_FORTALECIMENTO_NOME,PocaoDeFortalecimento,FortificationPotion
 PRODUTO_COMERCIANTE_FORTALECIMENTO_DESC,"Uma poção da boa, vai te deixar cheio( aumento temporario da vida) ","A top-notch potion—it'll fill you right up (temporary health boost)."
-PRODUTO_ARVORE_AUTOMACAO1_NOME,Automação 1,Automação 1
+PRODUTO_COMERCIANTE_POCAO_ANIQUILACAO_NOME,"Poção de Aniquilação","Potion of Annihilation"
+PRODUTO_COMERCIANTE_POCAO_ANIQUILACAO_DESC,"Evapora todos à sua vista.","Vaporizes everyone in sight."
+PRODUTO_COMERCIANTE_POCAO_CURA_NOME,"Poção de Cura","Healing Potion"
+PRODUTO_COMERCIANTE_POCAO_CURA_DESC,"Uma poção da boa, restaura completamente a sua saúde","Top-shelf brew - completely restores your health."
+PRODUTO_COMERCIANTE_POCAO_FORCA_NOME,"Poção de Força","Strength Potion"
+PRODUTO_COMERCIANTE_POCAO_FORCA_DESC,"Uma poção da boa, duplica seu dano por 20 segundos (só provando para saber quanto aumenta ) )","Top-shelf brew, doubles your damage for 20 seconds (guess you'll have to taste it to see just how much stronger you get ;) )"
+PRODUTO_COMERCIANTE_POCAO_INVENCIBILIDADE_NOME,"Poção de Invencibilidade","Invincibility Potion"
+PRODUTO_COMERCIANTE_POCAO_INVENCIBILIDADE_DESC,"Uma poção da boa, te faz desviar de tudo por 20 segundos","Top-shelf brew, makes you dodge everything for 20 seconds."
+PRODUTO_COMERCIANTE_POCAO_VELOCIDADE_NOME,"Poção de Velocidade","Speed Potion"
+PRODUTO_COMERCIANTE_POCAO_VELOCIDADE_DESC,"Dá le pau nesse carrinho marcos!!!! (duplica sua velocidade por 20 segundos)","Gotta go fast!!!! (doubles your speed for 20 seconds)"
+PRODUTO_ARVORE_AUTOMACAO1_NOME,Automação 1,"Automation 1"
 PRODUTO_ARVORE_AUTOMACAO1_DESC,"Escape da arena através do código!
 
 Desbloqueia:
@@ -281,7 +306,7 @@ Desbloqueia:
 
 Unlocks:
 - escape()"
-PRODUTO_ARVORE_AUTOMACAO2_NOME,Automação 2,Automação 2
+PRODUTO_ARVORE_AUTOMACAO2_NOME,Automação 2,"Automation 2"
 PRODUTO_ARVORE_AUTOMACAO2_DESC,"Compre produtos e venda itens através do código!
 
 Desbloqueia:

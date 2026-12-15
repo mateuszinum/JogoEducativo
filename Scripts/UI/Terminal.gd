@@ -526,7 +526,10 @@ func validar_codigo_bloqueado(codigo: String) -> String:
 			var regex = RegEx.new()
 			regex.compile("\\b" + termo_limpo.replace(".", "\\.") + "\\b")
 			if regex.search(codigo):
-				return "Acesso Negado!\nDesbloqueie o conhecimento '" + requisito + "' na Árvore de Habilidades para usar o comando: " + termo_limpo
+				# O requisito é o id em português; o nome exibido vem do produto da árvore
+				var produto = ProdutosDB.get_produto(requisito)
+				var nome_requisito = tr(produto.nome_display) if produto and produto.nome_display != "" else tr(requisito)
+				return tr("TERMINAL_ACESSO_NEGADO_PREFIXO") + nome_requisito + tr("TERMINAL_ACESSO_NEGADO_SUFIXO") + termo_limpo
 	return ""
 
 func _atualizar_seletor_slots() -> void:

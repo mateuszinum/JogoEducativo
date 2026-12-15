@@ -173,17 +173,7 @@ shadow_offset = Vector2(0, 3.4)
 font = ExtResource("7_wqme5")
 font_size = 24
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aviso_normal"]
-bg_color = Color(0.1, 0.1, 0.1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8, 0.8, 0.8, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aviso_foco"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aviso_hover"]
 bg_color = Color(0.3, 0.3, 0.3, 1)
@@ -197,7 +187,16 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aviso_foco"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aviso_normal"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="Theme" id="Theme_aviso"]
 default_font = ExtResource("7_wqme5")
@@ -722,10 +721,10 @@ size = Vector2i(600, 180)
 min_size = Vector2i(600, 180)
 theme = SubResource("Theme_aviso")
 ok_button_text = "MENU_RESET_CONFIRMAR_SIM"
-cancel_button_text = "MENU_RESET_CONFIRMAR_NAO"
 dialog_autowrap = true
+cancel_button_text = "MENU_RESET_CONFIRMAR_NAO"
 
-[node name="AvisoIdioma" type="ConfirmationDialog" parent="."]
+[node name="AvisoIdioma" type="ConfirmationDialog" parent="." unique_id=557101281]
 unique_name_in_owner = true
 oversampling_override = 1.0
 title = "MENU_IDIOMA_AVISO_TITULO"
@@ -734,8 +733,8 @@ size = Vector2i(600, 180)
 min_size = Vector2i(600, 180)
 theme = SubResource("Theme_aviso")
 ok_button_text = "MENU_IDIOMA_AVISO_CONTINUAR"
-cancel_button_text = "CONFIG_CANCELAR"
 dialog_autowrap = true
+cancel_button_text = "CONFIG_CANCELAR"
 
 [node name="TelaCreditos" type="Control" parent="." unique_id=2010705035]
 unique_name_in_owner = true

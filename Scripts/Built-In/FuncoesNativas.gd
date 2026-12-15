@@ -282,7 +282,7 @@ class Partida:
 		var tree = Engine.get_main_loop()
 		
 		if em_arena:
-			tree.call_group("Terminal", "mostrar_erro", "Você já está em uma arena!\nUse a interface para escapar primeiro.")
+			tree.call_group("Terminal", "mostrar_erro", TranslationServer.translate("TERMINAL_ERRO_JA_EM_ARENA"))
 			return
 			
 		tree.call_group("Terminal", "iniciar_cooldown_seguranca")
@@ -303,7 +303,7 @@ class Partida:
 			else:
 				printerr("ERRO: Função 'carregar_arena_via_codigo' não encontrada em jogo.gd")
 		else:
-			tree.call_group("Terminal", "mostrar_erro", "A arena '" + nome + "' não foi encontrada no banco de dados.")
+			tree.call_group("Terminal", "mostrar_erro", TranslationServer.translate("TERMINAL_ERRO_ARENA_NAO_ENCONTRADA_PREFIXO") + nome + TranslationServer.translate("TERMINAL_ERRO_ARENA_NAO_ENCONTRADA_SUFIXO"))
 
 class Jogador:
 	static func mover_via_codigo(direcao: String) -> bool:
@@ -388,7 +388,7 @@ class Jogador:
 		
 		# ERRO 1: Ataque nem existe no jogo
 		if ataque_data == null:
-			tree.call_group("Terminal", "mostrar_erro", "O ataque '" + tipo_ataque + "' não foi encontrado no grimório.")
+			tree.call_group("Terminal", "mostrar_erro", TranslationServer.translate("TERMINAL_ERRO_ATAQUE_NAO_ENCONTRADO_PREFIXO") + tipo_ataque + TranslationServer.translate("TERMINAL_ERRO_ATAQUE_NAO_ENCONTRADO_SUFIXO"))
 			return false
 		
 		# ERRO 2: Faltou requisito (sequência, dinheiro, etc)
@@ -441,7 +441,7 @@ class Produtos:
 		var produto_data = ProdutosDB.get_produto(item)
 		
 		if produto_data == null:
-			tree.call_group("Terminal", "mostrar_erro", "O item '" + item + "' não foi catalogado.")
+			tree.call_group("Terminal", "mostrar_erro", TranslationServer.translate("TERMINAL_ERRO_ITEM_NAO_CATALOGADO_PREFIXO") + item + TranslationServer.translate("TERMINAL_ERRO_ITEM_NAO_CATALOGADO_SUFIXO"))
 			return
 		
 		var compra_aprovada = false
