@@ -72,11 +72,8 @@ func _ready() -> void:
 		if has_node("PosProcessamento"):
 			$PosProcessamento.hide()
 	
-	if Constantes.IDIOMA == 0:
-		TranslationServer.set_locale("pt_br")
-	elif Constantes.IDIOMA == 1:
-		TranslationServer.set_locale("en")
-		
+	Constantes.idioma_alterado.connect(func(_i): configurar_painel_slots())
+
 func iniciar_musica() -> void:
 	GerenciadorAudio.tocar_musica(musica_tema, volume_musica_db)
 

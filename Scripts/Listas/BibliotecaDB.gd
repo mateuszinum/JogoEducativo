@@ -12,13 +12,15 @@ const PAGINAS_AVULSAS: PackedStringArray = [
 var paginas_pt: Array[BibliotecaResource] = []
 var paginas_en: Array[BibliotecaResource] = []
 
-var _mapa_nome_para_pagina: Dictionary = {}
+var _mapa_pt: Dictionary = {}
+var _mapa_en: Dictionary = {}
 
 func _ready():
 	paginas_pt = _carregar_pasta(DIR_PT)
 	paginas_en = _carregar_pasta(DIR_EN)
 	_adicionar_paginas_avulsas()
-	_indexar_paginas()
+	_mapa_pt = _indexar(paginas_pt)
+	_mapa_en = _indexar(paginas_en)
 
 func _adicionar_paginas_avulsas():
 	for caminho in PAGINAS_AVULSAS:
@@ -66,22 +68,17 @@ func _carregar_pasta(caminho_raiz: String) -> Array[BibliotecaResource]:
 
 	return resultado
 
-func _indexar_paginas():
-	_mapa_nome_para_pagina.clear()
-
-	var paginas_ativas: Array[BibliotecaResource] = []
-	if Constantes.IDIOMA == 1:
-		paginas_ativas = paginas_en
-	elif Constantes.IDIOMA == 0:
-		paginas_ativas = paginas_pt
-
-	for pagina in paginas_ativas:
+func _indexar(paginas: Array[BibliotecaResource]) -> Dictionary:
+	var mapa: Dictionary = {}
+	for pagina in paginas:
 		if pagina and pagina.nome.strip_edges() != "":
-			if _mapa_nome_para_pagina.has(pagina.nome):
+			if mapa.has(pagina.nome):
 				push_warning("BibliotecaDB: nome de página duplicado '%s'." % pagina.nome)
-			_mapa_nome_para_pagina[pagina.nome] = pagina
+			mapa[pagina.nome] = pagina
 		else:
 			push_warning("BibliotecaDB: página sem nome foi ignorada na database.")
+	return mapa
 
 func get_pagina_por_nome(nome: String) -> BibliotecaResource:
-	return _mapa_nome_para_pagina.get(nome, null)
+	var mapa := _mapa_pt if Constantes.IDIOMA == Constantes.IDIOMA_PT else _mapa_en
+	return mapa.get(nome, null)

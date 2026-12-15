@@ -155,6 +155,8 @@ func carregar_config():
 	
 	if not FileAccess.file_exists(caminho):
 		if Constantes.DEBUG: print("Primeira vez rodando, arquivo config.txt não encontrado. Utilizando configurações padrão.")
+		Constantes.IDIOMA = Constantes.idioma_do_sistema()
+		salvar_dado_config()
 		return
 
 	var arquivo = FileAccess.open(caminho, FileAccess.READ)
@@ -170,6 +172,7 @@ func carregar_config():
 		
 	else:
 		if Constantes.DEBUG: print("Erro de formatação no JSON do config: ", json.get_error_message())
+		Constantes.IDIOMA = Constantes.idioma_do_sistema()
 
 
 func carregar_slot():
