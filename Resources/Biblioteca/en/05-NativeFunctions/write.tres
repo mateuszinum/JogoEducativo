@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_sj6m0"]
 script = ExtResource("1_4434d")
 tipo = 1
-texto = "escreva(texto)"
+texto = "write(text)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
@@ -25,14 +25,14 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_4434d")
 tipo = 3
-texto = "escreva(\"Eu sou um mago poderoso\")
-Inimigo alvo = inimigoMaisProximo()
-escreva(\"O nome do inimigo mais perto é: \" + alvo)
-escreva(\"Inimigo: \" + alvo + \" Que medo!\")"
+texto = "write(\"I'm a powerful mage\")
+Enemy target = nearestEnemy()
+write(\"The closest enemy's name is: \" + target)
+write(\"Enemy: \" + target + \" How scary!\")"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]
 script = ExtResource("2_0fas2")
-nome = "escreva"
+nome = "escrever"
 blocos_de_conteudo = Array[ExtResource("1_4434d")]([SubResource("Resource_sj6m0"), SubResource("Resource_ms24s"), SubResource("Resource_ablw5"), SubResource("Resource_lcow8")])
 metadata/_custom_type_script = "uid://bxgpr8rtuumqq"

@@ -62,7 +62,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_daujv"]
 script = ExtResource("1_fljhg")
 tipo = 4
-texto = "Fogo ExplosaoFogo"
+texto = "Fogo ExplosaoFogo "
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_gar61"]
@@ -74,7 +74,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_5265h"]
 script = ExtResource("1_fljhg")
 tipo = 4
-texto = "Gelo ExplosaoGelo"
+texto = "Gelo ExplosaoGelo "
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

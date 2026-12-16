@@ -41,7 +41,6 @@ script = ExtResource("1_w4y7e")
 tipo = 3
 texto = "while(True):
 	attack(nearestEnemy(), BlueSphere)
-	attack(nearestEnemy(), BlueOrb)
   	move(Left)
 end while"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"

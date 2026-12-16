@@ -40,7 +40,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_8huc7"]
 script = ExtResource("1_8odjw")
 tipo = 4
-texto = "Runs"
+texto = "Partidas"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

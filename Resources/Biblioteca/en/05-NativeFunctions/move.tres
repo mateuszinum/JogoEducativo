@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="Resource_sj6m0"]
 script = ExtResource("1_5oyuy")
 tipo = 1
-texto = "mover(direcao)"
+texto = "move(direction)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
 script = ExtResource("1_5oyuy")
 texto = "Moves the character 1 space in the specified direction. 
-The 'direcao' parameter must be Up (Cima), Down(Baixo), Right(Direita), or Left(Esquerda)"
+The 'direction' parameter must be Up , Down, Right, or Left"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ablw5"]
@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_5oyuy")
 tipo = 3
-texto = "mover(Cima)"
+texto = "move(Up)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

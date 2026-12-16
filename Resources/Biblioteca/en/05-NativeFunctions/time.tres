@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_sj6m0"]
 script = ExtResource("1_j4pmu")
 tipo = 1
-texto = "tempo()"
+texto = "time()"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
@@ -24,7 +24,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_j4pmu")
 tipo = 3
-texto = "int segundos = tempo()"
+texto = "int seconds = time()"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

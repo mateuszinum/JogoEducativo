@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_sj6m0"]
 script = ExtResource("1_shli6")
 tipo = 1
-texto = "atacar(alvo, tipoDeAtaque)"
+texto = "attack(target, attack)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
@@ -28,12 +28,12 @@ script = ExtResource("1_shli6")
 tipo = 3
 texto = "#Example 1
 
-atacar(inimigoMaisProximo(), Gelo)
+attack(nearestEnemy(), Ice)
 
 #Example 2
 
-Inimigo alvo = inimigoMaisProximo()
-atacar(alvo, Gelo)"
+Enemy target  =nearestEnemy()
+attack(target, Ice)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

@@ -1,48 +1,48 @@
 [gd_resource type="Resource" script_class="BibliotecaResource" format=3 uid="uid://s1ow6hfhnkyg"]
 
-[ext_resource type="Script" uid="uid://dg4eb1rd0eaip" path="res://Scripts/Biblioteca/biblioteca_texto.gd" id="1_d5vkc"]
-[ext_resource type="Script" uid="uid://be6x46yhir5k7" path="res://Scripts/Biblioteca/biblioteca_resource.gd" id="2_8thxp"]
+[ext_resource type="Script" uid="uid://dg4eb1rd0eaip" path="res://Scripts/Biblioteca/biblioteca_texto.gd" id="1_a14ej"]
+[ext_resource type="Script" uid="uid://be6x46yhir5k7" path="res://Scripts/Biblioteca/biblioteca_resource.gd" id="2_mw7mk"]
 
 [sub_resource type="Resource" id="Resource_sj6m0"]
-script = ExtResource("1_d5vkc")
+script = ExtResource("1_a14ej")
 tipo = 1
-texto = "inimigo.posicaoX"
+texto = "enemy.positionX"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_l4lgu"]
-script = ExtResource("1_d5vkc")
+script = ExtResource("1_a14ej")
 tipo = 4
 texto = "Sensores"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_7p0ow"]
-script = ExtResource("1_d5vkc")
+script = ExtResource("1_a14ej")
 texto = "You can view the enemy's X position. 
 
 This is useful for checking the enemy's position and comparing it to your own."
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_n0vup"]
-script = ExtResource("1_d5vkc")
+script = ExtResource("1_a14ej")
 tipo = 2
 texto = "Usage Example"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_0dx7l"]
-script = ExtResource("1_d5vkc")
+script = ExtResource("1_a14ej")
 tipo = 3
 texto = "#Example 1
 
-escreva(inimigoMaisProximo().posicaoX)
+write(nearestEnemy().positionX()
 
 #Example 2
 
-Inimigo i = inimigoMaisProximo()
-int inimigoPosX = i.posicaoX"
+Enemy  i =nearestEnemy()
+int enemyPosX = i.positionX()"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]
-script = ExtResource("2_8thxp")
+script = ExtResource("2_mw7mk")
 nome = "inimigo.posicaoX"
-blocos_de_conteudo = Array[ExtResource("1_d5vkc")]([SubResource("Resource_sj6m0"), SubResource("Resource_l4lgu"), SubResource("Resource_7p0ow"), SubResource("Resource_n0vup"), SubResource("Resource_0dx7l")])
+blocos_de_conteudo = Array[ExtResource("1_a14ej")]([SubResource("Resource_sj6m0"), SubResource("Resource_l4lgu"), SubResource("Resource_7p0ow"), SubResource("Resource_n0vup"), SubResource("Resource_0dx7l")])
 metadata/_custom_type_script = "uid://bxgpr8rtuumqq"

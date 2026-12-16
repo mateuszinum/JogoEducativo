@@ -29,7 +29,8 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_0xueo"]
 script = ExtResource("1_812ym")
 tipo = 4
-texto = "posicaoX posicaoY tesouroX tesouroY"
+texto = "posicaoX  posicaoY 
+tesouroX  tesouroY"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

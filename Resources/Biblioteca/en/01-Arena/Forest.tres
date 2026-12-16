@@ -25,7 +25,8 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_n2nr0"]
 script = ExtResource("1_l05by")
 tipo = 4
-texto = "Fantasma Lobisomem Orc Vampiro"
+texto = "Fantasma Lobisomen Orc Vampiro
+"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_tgg7w"]

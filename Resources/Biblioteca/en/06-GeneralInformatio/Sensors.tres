@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_0xueo"]
 script = ExtResource("1_mlbya")
 tipo = 4
-texto = "[req=Sensores 3]escanearArea()[/req] [req=Sensores 1]inimigo.nome[/req] [req=Sensores 3]inimigo.posicaoX inimigo.posicaoY[/req] [req=Sensores 2]inimigo.vida podeMover() tempo() vidaAtual()[/req]"
+texto = "[req=Sensores 3]escanearArea[/req] [req=Sensores 1]inimigo.nome[/req] [req=Sensores 3]inimigo.posicaoY inimigo.posicaoX[/req] [req=Sensores 2]inimigo.vida podeMover tempo vidaAtual[/req]"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

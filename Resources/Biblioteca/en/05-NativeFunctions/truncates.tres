@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_2hs0u"]
 script = ExtResource("1_2l7wn")
 tipo = 1
-texto = "trunca(num)"
+texto = "truncate(number)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
@@ -24,7 +24,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_2l7wn")
 tipo = 3
-texto = "int num = trunca(2.9)			# num = 2"
+texto = "int num = truncate(2.9)			# num = 2"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

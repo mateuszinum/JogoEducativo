@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_sj6m0"]
 script = ExtResource("1_xf8vb")
 tipo = 1
-texto = "escapar()"
+texto = "escape()"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_xf8vb")
 tipo = 3
-texto = "escapar()"
+texto = "escape()"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [resource]

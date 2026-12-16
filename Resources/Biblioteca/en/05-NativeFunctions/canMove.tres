@@ -6,14 +6,14 @@
 [sub_resource type="Resource" id="Resource_sj6m0"]
 script = ExtResource("1_2mjnt")
 tipo = 1
-texto = "podeMover(direcao)"
+texto = "canMove(direction)"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ms24s"]
 script = ExtResource("1_2mjnt")
 texto = "Returns a boolean value indicating if the tile in the specified direction is a floor or not. Returns True if it is a floor, and False if it is an impassable barrier.
 
- The 'direcao' parameter must be Up(Cima), Down(Baixo), Right(Direita) ou Left(Esquerda). "
+ The 'direction' parameter must be Up, Down, Right or  Left. "
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_ablw5"]
@@ -26,9 +26,9 @@ metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 [sub_resource type="Resource" id="Resource_lcow8"]
 script = ExtResource("1_2mjnt")
 tipo = 3
-texto = "se(podeMover(Cima)):
-	mover(Cima)
-fim se"
+texto = "if(canMove(Up)):
+	move(Up)
+end if"
 metadata/_custom_type_script = "uid://dg4eb1rd0eaip"
 
 [sub_resource type="Resource" id="Resource_yvjea"]
